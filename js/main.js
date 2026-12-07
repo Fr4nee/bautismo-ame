@@ -310,7 +310,7 @@
   function iniciarConfirmar() {
     const btn = $("#btn-confirmar");
     if (!C.rsvp.whatsapp) return ($("#rsvp").hidden = true);
-    $("#rsvp-limite").textContent = C.rsvp.fechaLimite ? `Por favor, confirmá antes del ${C.rsvp.fechaLimite}.` : "";
+    $("#rsvp-limite").textContent = C.rsvp.aviso || "";
     const quien = invitado ? `Somos ${invitado}. ` : "";
     const texto = `${modoPrueba ? "[PRUEBA] " : ""}¡Hola! ${quien}Confirmo asistencia al festejo de ${C.nombreBebe} 🎉`;
     btn.href = `https://wa.me/${C.rsvp.whatsapp}?text=${encodeURIComponent(texto)}`;

@@ -26,7 +26,7 @@ const CONFIG = {
 
   // Confirmación de asistencia: el botón abre WhatsApp con el mensaje armado
   rsvp: {
-    fechaLimite: "2 de enero", // EJEMPLO (texto libre)
+    aviso: "Por favor, confirmá lo antes posible.", // texto arriba del botón ("" = no se muestra)
     whatsapp: "5491162841804", // código de país + número, sin + ni espacios
     // URL de la app web de Google Apps Script (ver apps-script/README.md).
     // Se usa para el libro de firmas; si queda vacía, muestra un aviso.

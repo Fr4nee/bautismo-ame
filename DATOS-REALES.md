@@ -19,7 +19,7 @@ Lo marcado como *opcional* se puede dejar vacío: esa parte se oculta sola.
 
 ## 3. Confirmación de asistencia
 - [x] WhatsApp de confirmaciones: +54 9 11 6284-1804
-- [ ] Fecha límite para confirmar
+- [x] Aviso: "Por favor, confirmá lo antes posible."
 - [ ] ¿Está bien el mensaje que se envía? (hoy: "¡Hola! Somos Familia Pérez. Confirmo asistencia al festejo de Ame 🎉")
 
 ## 4. Fotos (lo más grandes y nítidas posible; yo las comprimo)
