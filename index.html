@@ -2,15 +2,201 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bautismo y 1er Cumpleaños</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Bautismo y 1er cumple de Ame</title>
+  <meta name="description" content="¡Estás invitado/a al Bautismo y primer cumpleaños de Ame!">
+  <meta name="theme-color" content="#f6efe7">
+
+  <!-- Vista previa al compartir por WhatsApp / redes (las lee el servidor, no el JS) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Bautismo y 1er cumple de Ame">
+  <meta property="og:description" content="¡Estás invitado/a! Tocá para ver la invitación.">
+  <meta property="og:url" content="https://fr4nee.github.io/bautismo-ame/">
+  <meta property="og:image" content="https://fr4nee.github.io/bautismo-ame/assets/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
   <link rel="stylesheet" href="css/styles.css">
 </head>
-<body>
-  <main class="placeholder">
-    <h1 id="titulo">Bautismo &amp; 1er Cumpleaños</h1>
-    <p>Invitación en construcción 🎈</p>
+<body class="cerrado">
+
+  <!-- ============ PORTADA: SOBRE ============ -->
+  <div id="portada" class="portada" role="dialog" aria-label="Abrir invitación">
+    <button id="abrir-sobre" class="sobre" aria-label="Abrir la invitación">
+      <span class="sobre__fondo"></span>
+      <span class="sobre__tarjeta">
+        <span class="sobre__para" id="sobre-para">¡Estás invitado/a!</span>
+      </span>
+      <span class="sobre__frente"></span>
+      <span class="sobre__solapa"></span>
+      <span class="sobre__sello">A</span>
+    </button>
+    <p class="portada__ayuda">Tocá el sobre para abrir</p>
+  </div>
+
+  <!-- ============ BOTÓN DE MÚSICA ============ -->
+  <button id="btn-musica" class="btn-musica" aria-label="Reproducir música" aria-pressed="false" hidden>
+    <span class="btn-musica__icono" aria-hidden="true">♪</span>
+  </button>
+  <audio id="audio" loop preload="none"></audio>
+
+  <main id="contenido">
+
+    <!-- ============ INICIO ============ -->
+    <header class="seccion hero" id="inicio">
+      <p class="hero__saludo" id="saludo" hidden></p>
+      <p class="hero__pre" id="hero-titulo"></p>
+      <h1 class="hero__nombre" id="hero-nombre"></h1>
+      <p class="hero__frase" id="hero-frase"></p>
+      <p class="hero__fecha" id="hero-fecha"></p>
+      <div class="flechita" aria-hidden="true">⌄</div>
+    </header>
+
+    <!-- ============ CUENTA REGRESIVA ============ -->
+    <section class="seccion revelar" id="cuenta">
+      <h2 class="titulo-seccion">Faltan</h2>
+      <div class="cuenta" id="cuenta-regresiva" aria-live="polite">
+        <div class="cuenta__item"><span class="cuenta__num" data-unidad="dias">0</span><span class="cuenta__label">días</span></div>
+        <div class="cuenta__item"><span class="cuenta__num" data-unidad="horas">0</span><span class="cuenta__label">horas</span></div>
+        <div class="cuenta__item"><span class="cuenta__num" data-unidad="min">0</span><span class="cuenta__label">min</span></div>
+        <div class="cuenta__item"><span class="cuenta__num" data-unidad="seg">0</span><span class="cuenta__label">seg</span></div>
+      </div>
+      <p class="cuenta__fin" id="cuenta-fin" hidden>¡Hoy es el gran día! 🎉</p>
+    </section>
+
+    <!-- ============ EVENTOS (bautismo + festejo) ============ -->
+    <section class="seccion revelar" id="eventos">
+      <h2 class="titulo-seccion">¿Cuándo y dónde?</h2>
+      <div class="eventos" id="lista-eventos"></div>
+      <div class="calendario">
+        <p>¿Usás iPhone u Outlook? Agendá los dos eventos juntos:</p>
+        <div class="botones">
+          <a class="btn btn--secundario" id="btn-ics" download="invitacion.ics">📅 Agregar al calendario</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ VELITA ============ -->
+    <section class="seccion revelar" id="velita">
+      <h2 class="titulo-seccion">¡Pedí un deseo!</h2>
+      <button class="vela" id="vela" aria-label="Soplar la velita">
+        <span class="vela__llama" aria-hidden="true"></span>
+        <span class="vela__numero" aria-hidden="true">1</span>
+      </button>
+      <p class="vela__ayuda" id="vela-ayuda">Tocá la velita para soplarla</p>
+    </section>
+
+    <!-- ============ GALERÍA ============ -->
+    <section class="seccion revelar" id="galeria">
+      <h2 class="titulo-seccion">Mi primer año</h2>
+      <div class="carrusel">
+        <button class="carrusel__flecha carrusel__flecha--izq" id="car-prev" aria-label="Foto anterior">‹</button>
+        <div class="carrusel__pista" id="car-pista" tabindex="0"></div>
+        <button class="carrusel__flecha carrusel__flecha--der" id="car-next" aria-label="Foto siguiente">›</button>
+      </div>
+      <div class="carrusel__puntos" id="car-puntos"></div>
+    </section>
+
+    <!-- ============ LÍNEA DE TIEMPO ============ -->
+    <section class="seccion revelar" id="linea-tiempo">
+      <h2 class="titulo-seccion">Mis momentos</h2>
+      <ol class="timeline" id="lista-timeline"></ol>
+    </section>
+
+    <!-- ============ PADRINOS ============ -->
+    <section class="seccion revelar" id="padrinos">
+      <h2 class="titulo-seccion">Mis padrinos</h2>
+      <div class="padrinos" id="lista-padrinos"></div>
+    </section>
+
+    <!-- ============ INFO ÚTIL ============ -->
+    <section class="seccion revelar" id="info">
+      <h2 class="titulo-seccion" id="dress-titulo"></h2>
+      <p id="dress-texto"></p>
+      <ul class="info-util" id="lista-info"></ul>
+    </section>
+
+    <!-- ============ REGALOS ============ -->
+    <section class="seccion revelar" id="regalos">
+      <h2 class="titulo-seccion">Regalos</h2>
+      <p id="regalos-texto"></p>
+      <div class="datos-banco" id="datos-banco"></div>
+      <a class="btn btn--secundario" id="regalos-lista" target="_blank" rel="noopener" hidden>Ver lista de regalos</a>
+    </section>
+
+    <!-- ============ CONFIRMAR ASISTENCIA ============ -->
+    <section class="seccion revelar" id="rsvp">
+      <h2 class="titulo-seccion">Confirmá tu asistencia</h2>
+      <p id="rsvp-limite"></p>
+      <form class="formulario" id="form-rsvp" novalidate>
+        <label>Nombre y apellido / familia
+          <input type="text" name="nombre" id="rsvp-nombre" required autocomplete="name">
+        </label>
+        <fieldset class="opciones">
+          <legend>¿Venís?</legend>
+          <label><input type="radio" name="asistencia" value="Sí" checked> ¡Sí, voy!</label>
+          <label><input type="radio" name="asistencia" value="No"> No puedo ir</label>
+        </fieldset>
+        <div class="fila" id="rsvp-cantidades">
+          <label>Adultos
+            <input type="number" name="adultos" min="0" max="20" value="1" inputmode="numeric">
+          </label>
+          <label>Niños
+            <input type="number" name="ninos" min="0" max="20" value="0" inputmode="numeric">
+          </label>
+        </div>
+        <label>Restricciones alimentarias (opcional)
+          <input type="text" name="restricciones" placeholder="Celíaco, vegetariano…">
+        </label>
+        <label>Mensaje (opcional)
+          <textarea name="mensaje" rows="3"></textarea>
+        </label>
+        <p class="form-error" id="rsvp-error" role="alert" hidden></p>
+        <div class="botones">
+          <button type="submit" class="btn" id="rsvp-enviar">Confirmar</button>
+          <button type="button" class="btn btn--secundario" id="rsvp-whatsapp">Confirmar por WhatsApp</button>
+        </div>
+      </form>
+      <div class="gracias" id="rsvp-gracias" hidden>
+        <p class="gracias__titulo">¡Gracias!</p>
+        <p id="rsvp-gracias-texto"></p>
+      </div>
+    </section>
+
+    <!-- ============ LIBRO DE FIRMAS ============ -->
+    <section class="seccion revelar" id="firmas">
+      <h2 class="titulo-seccion">Libro de firmas</h2>
+      <p>Dejale un mensaje a <span class="js-nombre"></span> para que lo lea cuando sea grande 💌</p>
+      <form class="formulario" id="form-firma" novalidate>
+        <label>Tu nombre
+          <input type="text" name="nombre" required maxlength="80">
+        </label>
+        <label>Tu mensaje
+          <textarea name="mensaje" rows="3" required maxlength="600"></textarea>
+        </label>
+        <p class="form-error" id="firma-error" role="alert" hidden></p>
+        <button type="submit" class="btn">Firmar</button>
+      </form>
+      <div class="mensajes" id="lista-mensajes" aria-live="polite"></div>
+    </section>
+
+    <footer class="seccion cierre revelar">
+      <p class="cierre__texto" id="cierre-texto"></p>
+      <p class="cierre__nombre js-nombre"></p>
+    </footer>
   </main>
+
+  <!-- Visor de fotos -->
+  <div class="visor" id="visor" hidden>
+    <button class="visor__cerrar" id="visor-cerrar" aria-label="Cerrar">×</button>
+    <img id="visor-img" alt="">
+    <p id="visor-texto"></p>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <canvas id="confeti" class="confeti" aria-hidden="true"></canvas>
+
   <script src="js/config.js"></script>
   <script src="js/main.js"></script>
 </body>
