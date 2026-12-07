@@ -36,9 +36,7 @@ Referencia de la diseñadora: `referencias/estilo-ilustraciones.jpeg` (fuera del
   Entre secciones crema sigue el separador con margarita.
 - **Marco ondulado a mano, sin relleno** (línea rosa #C98F8F, 2 px): en "Pedí un deseo para Amelia".
   Se agrega a cualquier bloque con el atributo data-marco.
-- **Fondo:** color base `#FEFCE9` con margaritas pintadas (pétalo blanco, centro amarillo) en las posiciones
-  de la imagen de la diseñadora (`referencias/fondo-original.jpeg`). Opacidad 30 % y se mecen muy despacio (±7°).
-  Se generan con `tools/ilustraciones.js`; posiciones en `FLORES_FONDO` (js/main.js).
+- **Fondo:** solo el color base `#FEFCE9`, sin ilustraciones (se probó un fondo de margaritas y se descartó).
 - **Separadores entre secciones:** minimalistas, línea fina con una margarita chiquita al centro.
 
 ## Botones y tarjetas

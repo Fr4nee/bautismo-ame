@@ -553,8 +553,8 @@
   }
 
   // ---------- Arranque ----------
-  pintarFondo(document.body);
-  pintarFondo($("#portada"));
+  // Fondo de margaritas desactivado (la diseñadora prefirió solo el color).
+  // Para volver a ponerlo: pintarFondo(document.body); pintarFondo($("#portada"));
   document.querySelectorAll("[data-marco]").forEach(marcoOndulado);
   pintarTextos();
   iniciarSobre();
