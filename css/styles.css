@@ -92,6 +92,8 @@ main > .seccion + .seccion::before {
   transition: opacity 1s var(--suave) 1.2s, visibility 0s linear 2.2s;
 }
 .portada.abierta { opacity: 0; visibility: hidden; }
+.portada__titulo { font-family: var(--fuente-titulos); font-size: clamp(2.4rem, 10vw, 3rem); line-height: 1.2; color: var(--color-titulos); margin: 0 0 .5rem; text-align: center; padding: 0 1rem; transition: opacity .6s var(--suave); }
+.portada.abierta .portada__titulo, .portada.abierta .portada__ayuda { opacity: 0; }
 .portada__ayuda { color: var(--color-texto-suave); animation: latido 3s ease-in-out infinite; margin: 0; font-size: .95rem; }
 
 .sobre {
