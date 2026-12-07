@@ -59,7 +59,7 @@ h1, h2, .titulo-seccion { font-family: var(--fuente-titulos); font-weight: 500; 
 
 /* Separador ilustrado entre secciones */
 main > .seccion + .seccion::before {
-  content: ""; display: block; width: min(80%, 300px); aspect-ratio: 320 / 48;
+  content: ""; display: block; width: min(60%, 200px); aspect-ratio: 240 / 40;
   margin: 0 auto 3rem; background: url("../assets/img/separador.svg") center / contain no-repeat;
 }
 

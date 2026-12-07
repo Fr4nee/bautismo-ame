@@ -30,7 +30,7 @@ Referencia de la diseñadora: `referencias/estilo-ilustraciones.jpeg` (fuera del
 - Se generan con `node tools/ilustraciones.js` (color y grosor se cambian ahí).
 
 ## Elementos que se repiten
-- **Separadores entre secciones:** tallos con hojitas y una margarita en el centro, mismo estilo de línea.
+- **Separadores entre secciones:** minimalistas, línea fina con una margarita chiquita al centro.
 
 ## Botones y tarjetas
 - Se mantienen como están: botones redondeados (píldora), tarjetas blancas con bordes redondeados y sombra suave.

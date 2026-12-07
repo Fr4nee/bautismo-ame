@@ -137,20 +137,14 @@ semilla = 11;
   guardar("ramo.svg", svg(240, 340, s));
 }
 
-// ---------- 3) Separador: tallos horizontales con hojitas + margarita al centro ----------
+// ---------- 3) Separador minimalista: línea fina + margarita chiquita ----------
 semilla = 5;
 {
   let s = "";
-  s += curva([20, 26], [80, 20], [138, 25], 1.3);
-  s += curva([182, 25], [240, 30], [300, 24], 1.3);
-  for (let i = 0; i < 5; i++) {
-    const x = 50 + i * 18;
-    s += hojita(x, 24 - (i % 2 ? 0 : 0.5), i % 2 ? -150 : 150, 9 - i * 0.6 + 4);
-    const x2 = 270 - i * 18;
-    s += hojita(x2, 25, i % 2 ? -30 : 30, 9 - i * 0.6 + 4);
-  }
-  s += margarita(160, 25, 20, { petalos: 16, g: 1.3 });
-  guardar("separador.svg", svg(320, 50, s));
+  s += `<path d="M40 20 L104 20" fill="none" ${trazo(1)}/>`;
+  s += `<path d="M136 20 L200 20" fill="none" ${trazo(1)}/>`;
+  s += margarita(120, 20, 11, { petalos: 12, puntos: false, g: 1 });
+  guardar("separador.svg", svg(240, 40, s));
 }
 
 // ---------- 4) Pradera (cierre / bordes): florcitas y ramitas silvestres ----------
