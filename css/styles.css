@@ -213,7 +213,7 @@ main > .seccion + .seccion::before {
 }
 .carta__flor { position: absolute; top: -22px; left: 50%; width: 44px; height: 44px; margin-left: -22px; }
 .carta__texto p { margin: 0 0 1rem; line-height: 1.75; }
-.carta__firma { font-family: var(--fuente-titulos); font-weight: 500; font-size: 1.3rem; color: var(--color-titulos); text-align: right; margin: 1.5rem 0 0; }
+.carta__firma { font-family: var(--fuente-nombre); font-weight: 500; font-size: 1.75rem; line-height: 1.2; white-space: nowrap; color: var(--color-titulos); text-align: right; margin: 1.25rem 0 0; }
 
 /* ---------- Padrinos ---------- */
 .padrinos { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1.5rem; }

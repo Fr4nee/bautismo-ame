@@ -14,7 +14,7 @@ Si algo no está definido acá, se consulta antes de inventar.
 ## Tipografías (Google Fonts)
 - **Títulos:** Playpen Sans (variable 100–800, `font-optical-sizing: auto`), peso 500.
   Títulos de sección, título del festejo, "Para: …" del sobre, frase de cierre y "Ame" del cierre.
-- **Nombre principal "Ame" (inicio):** WindSong 500, cursiva caligráfica, en tamaño grande. Es el único lugar con WindSong.
+- **WindSong 500** (cursiva caligráfica, siempre grande): el nombre principal "Ame" del inicio y la firma "Mamá y Papá" de la carta.
 - **Textos:** Inter (variable 100–900, `font-optical-sizing: auto`). También para números, etiquetas y botones.
 
 ## Estilo general

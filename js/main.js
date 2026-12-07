@@ -266,7 +266,7 @@
     $("#carta-titulo").textContent = c.titulo || "";
     // cada línea en blanco del texto separa un párrafo
     $("#carta-texto").replaceChildren(...c.texto.trim().split(/\n\s*\n/).map((p) => el("p", { text: p.trim() })));
-    $("#carta-firma").textContent = c.firma ? `— ${c.firma}` : "";
+    $("#carta-firma").textContent = c.firma || "";
   }
 
   // ---------- Padrinos ----------
