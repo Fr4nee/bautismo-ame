@@ -9,7 +9,7 @@ const CONFIG = {
   frase: "Con mucha alegría queremos compartir con vos este día tan especial.", // EJEMPLO
 
   // Fecha/hora de referencia para la cuenta regresiva (formato ISO con zona horaria de Argentina -03:00)
-  fechaCuentaRegresiva: "2027-03-14T12:30:00-03:00", // EJEMPLO
+  fechaCuentaRegresiva: "2027-01-09T12:30:00-03:00", // fecha real; hora EJEMPLO
 
   eventos: [
     {
@@ -17,8 +17,8 @@ const CONFIG = {
       titulo: "Festejo de cumple",
       lugar: "Salón Los Globitos", // EJEMPLO
       direccion: "Calle Falsa 456, Buenos Aires", // EJEMPLO
-      inicio: "2027-03-14T12:30:00-03:00", // EJEMPLO
-      fin: "2027-03-14T17:00:00-03:00", // EJEMPLO
+      inicio: "2027-01-09T12:30:00-03:00", // fecha real; hora EJEMPLO
+      fin: "2027-01-09T17:00:00-03:00", // fecha real; hora EJEMPLO
       nota: "",
       mostrarMapa: true,
     },
@@ -26,7 +26,7 @@ const CONFIG = {
 
   // Confirmación de asistencia: el botón abre WhatsApp con el mensaje armado
   rsvp: {
-    fechaLimite: "1 de marzo", // EJEMPLO (texto libre)
+    fechaLimite: "2 de enero", // EJEMPLO (texto libre)
     whatsapp: "5491100000000", // EJEMPLO: código de país + número, sin + ni espacios
     // URL de la app web de Google Apps Script (ver apps-script/README.md).
     // Se usa para el libro de firmas; si queda vacía, muestra un aviso.
@@ -48,10 +48,10 @@ const CONFIG = {
   ],
 
   lineaDeTiempo: [
-    { cuando: "Marzo 2026", titulo: "¡Llegué al mundo!", texto: "Pesé 3,2 kg y llené la casa de amor.", src: "assets/img/momento-1.svg" }, // EJEMPLO
-    { cuando: "Mayo 2026", titulo: "Mi primera sonrisa", texto: "Y desde ahí no paré de sonreír.", src: "" }, // EJEMPLO
-    { cuando: "Septiembre 2026", titulo: "Me senté solita", texto: "¡Ahora veo todo desde arriba!", src: "" }, // EJEMPLO
-    { cuando: "Marzo 2027", titulo: "¡Cumplo 1 año!", texto: "Y lo quiero festejar con vos.", src: "assets/img/momento-4.svg" }, // EJEMPLO
+    { cuando: "Enero 2026", titulo: "¡Llegué al mundo!", texto: "Pesé 3,2 kg y llené la casa de amor.", src: "assets/img/momento-1.svg" }, // EJEMPLO
+    { cuando: "Marzo 2026", titulo: "Mi primera sonrisa", texto: "Y desde ahí no paré de sonreír.", src: "" }, // EJEMPLO
+    { cuando: "Julio 2026", titulo: "Me senté solita", texto: "¡Ahora veo todo desde arriba!", src: "" }, // EJEMPLO
+    { cuando: "Enero 2027", titulo: "¡Cumplo 1 año!", texto: "Y lo quiero festejar con vos.", src: "assets/img/momento-4.svg" }, // EJEMPLO
   ],
 
   padrinos: [

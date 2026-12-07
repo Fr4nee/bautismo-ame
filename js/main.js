@@ -23,8 +23,15 @@
     return nodo;
   }
 
-  const fmtFecha = (iso) =>
-    new Intl.DateTimeFormat("es-AR", { timeZone: ZONA, weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(new Date(iso));
+  // "Sábado 9 de enero 2027"
+  const fmtFecha = (iso) => {
+    const p = Object.fromEntries(
+      new Intl.DateTimeFormat("es-AR", { timeZone: ZONA, weekday: "long", day: "numeric", month: "long", year: "numeric" })
+        .formatToParts(new Date(iso)).map((x) => [x.type, x.value])
+    );
+    const dia = p.weekday.charAt(0).toUpperCase() + p.weekday.slice(1);
+    return `${dia} ${p.day} de ${p.month} ${p.year}`;
+  };
   const fmtHora = (iso) =>
     new Intl.DateTimeFormat("es-AR", { timeZone: ZONA, hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date(iso));
   // Formato UTC para calendarios: 20270314T130000Z
