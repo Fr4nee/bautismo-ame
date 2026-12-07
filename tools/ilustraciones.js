@@ -177,3 +177,20 @@ semilla = 21;
 }
 
 console.log("Ilustraciones generadas en", SALIDA);
+
+// ---------- 5) Flecha "seguí bajando" (inicio): tallito con hojitas y punta de flecha ----------
+semilla = 9;
+{
+  let s = "";
+  // tallo apenas ondulado, de arriba hacia la punta
+  s += `<path d="M24 8 Q19 26 24 42 Q29 58 24 76" fill="none" ${trazo(1.5)}/>`;
+  // hojitas alternadas, como en las ramitas de la pradera
+  s += hojita(22.5, 24, 205, 11);
+  s += hojita(25.5, 42, -25, 12);
+  s += hojita(25, 58, 215, 9);
+  // capullo en la punta de arriba
+  s += `<ellipse cx="24" cy="5.5" rx="2.6" ry="4.4" fill="${FONDO}" ${trazo(1.3)}/>`;
+  // punta de flecha abierta, trazo a mano
+  s += `<path d="M14.5 66 Q19.5 71.5 24 77 Q28.5 71.5 33.5 66" fill="none" ${trazo(1.6)}/>`;
+  guardar("flecha.svg", svg(48, 82, s));
+}
