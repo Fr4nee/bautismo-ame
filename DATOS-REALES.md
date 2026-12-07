@@ -45,7 +45,7 @@ Lo marcado como *opcional* se puede dejar vacío: esa parte se oculta sola.
   → te genero un link para cada uno, listo para mandar por WhatsApp.
 
 ## 8. Libro de firmas
-- [ ] Planilla de Google conectada (ver [apps-script/README.md](apps-script/README.md))
+- [x] Planilla de Google conectada ("Libro de firmas Amelia") (ver [apps-script/README.md](apps-script/README.md))
 
 ## 9. Secciones
 - [ ] ¿Hay alguna sección que **no** quieran? (velita, galería, carta, padrinos, libro de firmas)
