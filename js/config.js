@@ -34,7 +34,7 @@ const CONFIG = {
   },
 
   musica: {
-    archivo: "assets/audio/cancion.mp3", // poner el mp3 en esa carpeta
+    archivo: "", // cuando haya canción: "assets/audio/cancion.mp3" (y poner el mp3 en esa carpeta)
     titulo: "Canción de ejemplo",
   },
 
