@@ -18,7 +18,7 @@ Lo marcado como *opcional* se puede dejar vacío: esa parte se oculta sola.
 - [ ] *Opcional:* nota
 
 ## 3. Confirmación de asistencia
-- [ ] Número de WhatsApp que recibe las confirmaciones (con código de área)
+- [x] WhatsApp de confirmaciones: +54 9 11 6284-1804
 - [ ] Fecha límite para confirmar
 - [ ] ¿Está bien el mensaje que se envía? (hoy: "¡Hola! Somos Familia Pérez. Confirmo asistencia al festejo de Ame 🎉")
 
