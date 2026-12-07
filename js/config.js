@@ -30,7 +30,7 @@ const CONFIG = {
     whatsapp: "5491100000000", // EJEMPLO: código de país + número, sin + ni espacios
     // URL de la app web de Google Apps Script (ver apps-script/README.md).
     // Se usa para el libro de firmas; si queda vacía, muestra un aviso.
-    appsScriptUrl: "",
+    appsScriptUrl: "https://script.google.com/macros/s/AKfycbw1FTbGbDPzZhiuLnpE5oFBBG2t7Yt9UjvHcLwCaJsjHazY5q9CxW6j8a-Fgpdb9ZGl/exec",
   },
 
   musica: {
