@@ -15,7 +15,6 @@ const CONFIG = {
     {
       id: "festejo",
       titulo: "Festejo de cumple",
-      icono: "🎂",
       lugar: "Salón Los Globitos", // EJEMPLO
       direccion: "Calle Falsa 456, Buenos Aires", // EJEMPLO
       inicio: "2027-03-14T12:30:00-03:00", // EJEMPLO

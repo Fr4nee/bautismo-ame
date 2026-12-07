@@ -80,8 +80,8 @@
       portada.classList.add("abierta");
       document.body.classList.remove("cerrado");
       iniciarMusica(true);
-      setTimeout(() => confeti(120), 900);
-      setTimeout(() => portada.remove(), 1900);
+      setTimeout(() => confeti(70), 1200);
+      setTimeout(() => portada.remove(), 2400);
     }, { once: true });
   }
 
@@ -176,7 +176,7 @@
 
       cont.append(
         el("article", { class: "evento" },
-          el("div", { class: "evento__icono", "aria-hidden": "true", text: ev.icono }),
+          el("img", { class: "evento__icono", src: "assets/img/margarita.svg", alt: "" }),
           el("h3", { class: "evento__titulo", text: ev.titulo }),
           el("p", { class: "evento__hora", text: `${fmtHora(ev.inicio)} hs` }),
           el("p", { class: "evento__lugar", text: ev.lugar }),
@@ -201,7 +201,7 @@
       const apagada = vela.classList.toggle("apagada");
       vela.setAttribute("aria-label", apagada ? "Volver a prender la velita" : "Soplar la velita");
       $("#vela-ayuda").textContent = apagada ? "¡Deseo pedido! 🎉 (tocá para prenderla otra vez)" : "Tocá la velita para soplarla";
-      if (apagada) confeti(160);
+      if (apagada) confeti(50);
     });
   }
 
@@ -304,7 +304,7 @@
     const quien = invitado ? `Somos ${invitado}. ` : "";
     const texto = `¡Hola! ${quien}Confirmo asistencia al festejo de ${C.nombreBebe} 🎉`;
     btn.href = `https://wa.me/${C.rsvp.whatsapp}?text=${encodeURIComponent(texto)}`;
-    btn.addEventListener("click", () => confeti(200));
+    btn.addEventListener("click", () => confeti(60));
   }
 
   // ---------- Libro de firmas ----------
@@ -383,8 +383,8 @@
     elementos.forEach((e) => obs.observe(e));
   }
 
-  // ---------- Confeti ----------
-  function confeti(cantidad = 150) {
+  // ---------- Pétalos de margarita (en lugar de confeti) ----------
+  function confeti(cantidad = 60) {
     if (reducirMovimiento) return;
     const canvas = $("#confeti");
     const ctx = canvas.getContext("2d");
@@ -392,36 +392,49 @@
     canvas.width = innerWidth * dpr;
     canvas.height = innerHeight * dpr;
     ctx.scale(dpr, dpr);
-    const estilos = getComputedStyle(document.documentElement);
-    const colores = ["--color-primario", "--color-secundario", "--color-sobre-osc"].map((v) => estilos.getPropertyValue(v).trim()).concat(["#ffd166", "#ffffff"]);
+    const rojo = getComputedStyle(document.documentElement).getPropertyValue("--color-titulos").trim() || "#d4515f";
+    const amarillo = getComputedStyle(document.documentElement).getPropertyValue("--color-secundario").trim() || "#f2cb5c";
     const piezas = Array.from({ length: cantidad }, () => ({
-      x: innerWidth / 2 + (Math.random() - 0.5) * innerWidth * 0.4,
-      y: innerHeight * 0.35,
-      vx: (Math.random() - 0.5) * 12,
-      vy: -Math.random() * 12 - 4,
-      w: 6 + Math.random() * 6,
-      h: 8 + Math.random() * 8,
+      x: Math.random() * innerWidth,
+      y: -20 - Math.random() * innerHeight * 0.6,
+      vy: 0.6 + Math.random() * 0.9,
+      fase: Math.random() * Math.PI * 2,
+      amp: 0.4 + Math.random() * 0.8,
+      largo: 7 + Math.random() * 6,
       rot: Math.random() * Math.PI,
-      vr: (Math.random() - 0.5) * 0.3,
-      color: colores[Math.floor(Math.random() * colores.length)],
+      vr: (Math.random() - 0.5) * 0.02,
+      centro: Math.random() < 0.15, // algunos puntitos amarillos
     }));
+    const duracion = 7000;
     const inicio = performance.now();
     (function cuadro(t) {
+      const pasado = t - inicio;
       ctx.clearRect(0, 0, innerWidth, innerHeight);
+      ctx.globalAlpha = pasado > duracion - 1500 ? Math.max(0, (duracion - pasado) / 1500) : 1;
       piezas.forEach((p) => {
-        p.vy += 0.3;
-        p.vx *= 0.99;
-        p.x += p.vx;
+        p.fase += 0.02;
+        p.x += Math.sin(p.fase) * p.amp;
         p.y += p.vy;
-        p.rot += p.vr;
+        p.rot += p.vr + Math.cos(p.fase) * 0.01;
         ctx.save();
         ctx.translate(p.x, p.y);
         ctx.rotate(p.rot);
-        ctx.fillStyle = p.color;
-        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.beginPath();
+        if (p.centro) {
+          ctx.arc(0, 0, p.largo * 0.3, 0, Math.PI * 2);
+          ctx.fillStyle = amarillo;
+          ctx.fill();
+        } else {
+          ctx.ellipse(0, 0, p.largo * 0.32, p.largo, 0, 0, Math.PI * 2);
+          ctx.fillStyle = "#fff";
+          ctx.fill();
+          ctx.lineWidth = 1;
+          ctx.strokeStyle = rojo;
+          ctx.stroke();
+        }
         ctx.restore();
       });
-      if (t - inicio < 4000) requestAnimationFrame(cuadro);
+      if (pasado < duracion) requestAnimationFrame(cuadro);
       else ctx.clearRect(0, 0, innerWidth, innerHeight);
     })(inicio);
   }
