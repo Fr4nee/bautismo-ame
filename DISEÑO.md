@@ -12,8 +12,9 @@ Si algo no está definido acá, se consulta antes de inventar.
 | Botones | se mantienen como estaban (`#C98F8F`) |
 
 ## Tipografías (Google Fonts)
-- **Títulos:** Playpen Sans (variable 100–800, `font-optical-sizing: auto`), peso 500.
-  Títulos de sección, título del festejo, "Para: …" del sobre, frase de cierre y "Ame" del cierre.
+- **Títulos:** Oooh Baby (manuscrita fina, peso 400), un poco más grande que el resto por ser fina.
+  Títulos de sección, "Para: …" del sobre, frase de cierre y "¡Llegó el día!".
+- **"Ame" del cierre:** Playpen Sans 500 (no lleva la tipografía de títulos).
 - **WindSong 500** (cursiva caligráfica, siempre grande): el nombre principal "Ame" del inicio y la firma "Mamá y Papá" de la carta.
 - **Textos:** Inter (variable 100–900, `font-optical-sizing: auto`). También para números, etiquetas y botones.
 

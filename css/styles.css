@@ -16,7 +16,8 @@
   --color-sobre: #f6eecf;
   --color-sobre-osc: #ece0b6;
 
-  --fuente-titulos: "Playpen Sans", cursive;
+  --fuente-titulos: "Oooh Baby", cursive;
+  --fuente-ame: "Playpen Sans", cursive; /* "Ame" del cierre */
   --fuente-nombre: "WindSong", cursive;   /* solo el nombre principal "Ame" */
   --fuente-texto: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --suave: cubic-bezier(.22, .61, .36, 1);
@@ -42,7 +43,7 @@ body.cerrado { overflow: hidden; }
 img { max-width: 100%; display: block; }
 [hidden] { display: none !important; }
 
-h1, h2, .titulo-seccion { font-family: var(--fuente-titulos); font-weight: 500; margin: 0; color: var(--color-titulos); font-optical-sizing: auto; }
+h1, h2, .titulo-seccion { font-family: var(--fuente-titulos); font-weight: 400; margin: 0; color: var(--color-titulos); font-optical-sizing: auto; }
 
 /* ---------- Secciones ---------- */
 .seccion {
@@ -52,8 +53,8 @@ h1, h2, .titulo-seccion { font-family: var(--fuente-titulos); font-weight: 500; 
   text-align: center;
 }
 .titulo-seccion {
-  font-size: clamp(1.75rem, 7vw, 2.25rem);
-  line-height: 1.35;
+  font-size: clamp(2.25rem, 9vw, 2.85rem);
+  line-height: 1.25;
   margin-bottom: 1.75rem;
 }
 
@@ -107,7 +108,7 @@ main > .seccion + .seccion::before {
   display: flex; align-items: center; justify-content: center; padding: 1rem;
   transition: transform 1.1s var(--suave) .5s; z-index: 1;
 }
-.sobre__para { font-family: var(--fuente-titulos); font-weight: 500; font-size: 1.3rem; line-height: 1.2; color: var(--color-titulos); }
+.sobre__para { font-family: var(--fuente-titulos); font-weight: 400; font-size: 1.6rem; line-height: 1.2; color: var(--color-titulos); }
 .sobre__frente {
   inset: 0; z-index: 2;
   background: var(--color-sobre);
@@ -154,13 +155,13 @@ main > .seccion + .seccion::before {
 .cuenta__item { background: var(--color-fondo-alt); border-radius: var(--radio); padding: 1rem .25rem; box-shadow: var(--sombra); }
 .cuenta__num { display: block; font-size: clamp(1.8rem, 8vw, 2.6rem); font-weight: 300; color: var(--color-titulos); font-variant-numeric: tabular-nums; }
 .cuenta__label { font-size: .8rem; text-transform: uppercase; letter-spacing: .1em; color: var(--color-texto-suave); }
-.cuenta__fin { font-family: var(--fuente-titulos); font-weight: 500; font-size: 1.9rem; color: var(--color-titulos); }
+.cuenta__fin { font-family: var(--fuente-titulos); font-weight: 400; font-size: 2.4rem; color: var(--color-titulos); }
 
 /* ---------- Eventos ---------- */
 .eventos { display: grid; gap: 1.5rem; }
 .evento { background: var(--color-fondo-alt); border-radius: var(--radio); padding: 2rem 1.25rem; box-shadow: var(--sombra); }
 .evento__icono { width: 56px; height: 56px; margin: 0 auto; }
-.evento__titulo { font-family: var(--fuente-titulos); font-weight: 500; font-size: 1.6rem; line-height: 1.3; color: var(--color-titulos); margin: .25rem 0 .5rem; }
+.evento__titulo { font-family: var(--fuente-titulos); font-weight: 400; font-size: 2rem; line-height: 1.3; color: var(--color-titulos); margin: .25rem 0 .5rem; }
 .evento__hora { font-size: 1.3rem; font-weight: 600; margin: 0; }
 .evento__lugar { font-weight: 600; margin: .75rem 0 0; }
 .evento__direccion { color: var(--color-texto-suave); margin: 0; }
@@ -243,8 +244,8 @@ main > .seccion + .seccion::before {
 /* ---------- Cierre ---------- */
 .cierre { padding-bottom: 0; }
 .cierre__pradera { width: min(100%, 420px); margin: 2.5rem auto 0; }
-.cierre__texto { font-family: var(--fuente-titulos); font-weight: 500; font-size: 1.9rem; line-height: 1.3; color: var(--color-titulos); margin: 0; }
-.cierre__nombre { font-family: var(--fuente-titulos); font-weight: 500; font-size: 3rem; line-height: 1.1; color: var(--color-titulos); margin: 0; }
+.cierre__texto { font-family: var(--fuente-titulos); font-weight: 400; font-size: 2.4rem; line-height: 1.3; color: var(--color-titulos); margin: 0; }
+.cierre__nombre { font-family: var(--fuente-ame); font-weight: 500; font-size: 3rem; line-height: 1.1; color: var(--color-titulos); margin: 0; }
 
 /* ---------- Visor de fotos ---------- */
 .visor { position: fixed; inset: 0; z-index: 200; background: rgba(20,16,14,.92); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1rem; color: #fff; }
