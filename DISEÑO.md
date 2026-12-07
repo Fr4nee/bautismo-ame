@@ -12,8 +12,9 @@ Si algo no está definido acá, se consulta antes de inventar.
 | Botones | se mantienen como estaban (`#C98F8F`) |
 
 ## Tipografías (Google Fonts)
-- **Títulos:** WindSong (400 regular / 500 medium), cursiva caligráfica.
-  Como es muy fina y chica, se usa en tamaños grandes y solo para títulos, nombre de Ame y frases destacadas.
+- **Títulos:** Playpen Sans (variable 100–800, `font-optical-sizing: auto`), peso 500.
+  Títulos de sección, título del festejo, "Para: …" del sobre, frase de cierre y "Ame" del cierre.
+- **Nombre principal "Ame" (inicio):** WindSong 500, cursiva caligráfica, en tamaño grande. Es el único lugar con WindSong.
 - **Textos:** Inter (variable 100–900, `font-optical-sizing: auto`). También para números, etiquetas y botones.
 
 ## Estilo general
