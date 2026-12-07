@@ -20,7 +20,7 @@ const CONFIG = {
       direccion: "Av. Siempre Viva 123, Buenos Aires", // EJEMPLO
       inicio: "2027-03-14T10:00:00-03:00", // EJEMPLO
       fin: "2027-03-14T11:00:00-03:00", // EJEMPLO
-      nota: "",
+      nota: "Les pedimos llegar 15 minutos antes.", // EJEMPLO
       mostrarMapa: true,
     },
     {
@@ -48,28 +48,28 @@ const CONFIG = {
 
   musica: {
     archivo: "assets/audio/cancion.mp3", // poner el mp3 en esa carpeta
-    titulo: "",
+    titulo: "Canción de ejemplo",
   },
 
   // Fotos: poner los archivos en assets/img/ y listarlos acá.
   // Si "src" está vacío se muestra un recuadro de ejemplo.
   galeria: [
-    { src: "", texto: "Recién nacida" }, // EJEMPLO
-    { src: "", texto: "Primer baño" }, // EJEMPLO
-    { src: "", texto: "Primera sonrisa" }, // EJEMPLO
-    { src: "", texto: "Primeros pasitos" }, // EJEMPLO
+    { src: "assets/img/galeria-1.svg", texto: "Recién nacida" }, // EJEMPLO
+    { src: "assets/img/galeria-2.svg", texto: "Primer baño" }, // EJEMPLO
+    { src: "assets/img/galeria-3.svg", texto: "Primera sonrisa" }, // EJEMPLO
+    { src: "assets/img/galeria-4.svg", texto: "Primeros pasitos" }, // EJEMPLO
   ],
 
   lineaDeTiempo: [
-    { cuando: "Marzo 2026", titulo: "¡Llegué al mundo!", texto: "", src: "" }, // EJEMPLO
-    { cuando: "Mayo 2026", titulo: "Mi primera sonrisa", texto: "", src: "" }, // EJEMPLO
-    { cuando: "Septiembre 2026", titulo: "Me senté solita", texto: "", src: "" }, // EJEMPLO
-    { cuando: "Marzo 2027", titulo: "¡Cumplo 1 año!", texto: "", src: "" }, // EJEMPLO
+    { cuando: "Marzo 2026", titulo: "¡Llegué al mundo!", texto: "Pesé 3,2 kg y llené la casa de amor.", src: "assets/img/momento-1.svg" }, // EJEMPLO
+    { cuando: "Mayo 2026", titulo: "Mi primera sonrisa", texto: "Y desde ahí no paré de sonreír.", src: "" }, // EJEMPLO
+    { cuando: "Septiembre 2026", titulo: "Me senté solita", texto: "¡Ahora veo todo desde arriba!", src: "" }, // EJEMPLO
+    { cuando: "Marzo 2027", titulo: "¡Cumplo 1 año!", texto: "Y lo quiero festejar con vos.", src: "assets/img/momento-4.svg" }, // EJEMPLO
   ],
 
   padrinos: [
-    { rol: "Madrina", nombre: "Nombre Apellido", src: "" }, // EJEMPLO
-    { rol: "Padrino", nombre: "Nombre Apellido", src: "" }, // EJEMPLO
+    { rol: "Madrina", nombre: "Lucía Fernández", src: "assets/img/padrino-1.svg" }, // EJEMPLO
+    { rol: "Padrino", nombre: "Martín González", src: "assets/img/padrino-2.svg" }, // EJEMPLO
   ],
 
   dressCode: {
@@ -85,9 +85,9 @@ const CONFIG = {
   regalos: {
     texto: "Tu presencia es nuestro mejor regalo. Si querés hacernos un presente, podés colaborar acá:", // EJEMPLO
     alias: "ame.bautismo.mp", // EJEMPLO
-    cbu: "", // opcional
-    titular: "Nombre Apellido", // EJEMPLO
-    banco: "", // opcional
+    cbu: "0000003100000000000000", // EJEMPLO (opcional)
+    titular: "Juan Pérez", // EJEMPLO
+    banco: "Mercado Pago", // EJEMPLO (opcional)
     listaUrl: "", // opcional: link a lista de regalos
   },
 
