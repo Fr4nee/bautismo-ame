@@ -392,9 +392,9 @@
     canvas.width = innerWidth * dpr;
     canvas.height = innerHeight * dpr;
     ctx.scale(dpr, dpr);
-    const rojo = getComputedStyle(document.documentElement).getPropertyValue("--color-titulos").trim() || "#d4515f";
-    const amarillo = getComputedStyle(document.documentElement).getPropertyValue("--color-secundario").trim() || "#f2cb5c";
-    const piezas = Array.from({ length: cantidad }, () => ({
+    const linea = getComputedStyle(document.documentElement).getPropertyValue("--color-linea").trim() || "#2f2a26";
+    const fondo = getComputedStyle(document.documentElement).getPropertyValue("--color-fondo").trim() || "#fefce9";
+        const piezas = Array.from({ length: cantidad }, () => ({
       x: Math.random() * innerWidth,
       y: -20 - Math.random() * innerHeight * 0.6,
       vy: 0.6 + Math.random() * 0.9,
@@ -403,7 +403,6 @@
       largo: 7 + Math.random() * 6,
       rot: Math.random() * Math.PI,
       vr: (Math.random() - 0.5) * 0.02,
-      centro: Math.random() < 0.15, // algunos puntitos amarillos
     }));
     const duracion = 7000;
     const inicio = performance.now();
@@ -420,18 +419,12 @@
         ctx.translate(p.x, p.y);
         ctx.rotate(p.rot);
         ctx.beginPath();
-        if (p.centro) {
-          ctx.arc(0, 0, p.largo * 0.3, 0, Math.PI * 2);
-          ctx.fillStyle = amarillo;
-          ctx.fill();
-        } else {
-          ctx.ellipse(0, 0, p.largo * 0.32, p.largo, 0, 0, Math.PI * 2);
-          ctx.fillStyle = "#fff";
-          ctx.fill();
-          ctx.lineWidth = 1;
-          ctx.strokeStyle = rojo;
-          ctx.stroke();
-        }
+        ctx.ellipse(0, 0, p.largo * 0.28, p.largo, 0, 0, Math.PI * 2);
+        ctx.fillStyle = fondo;
+        ctx.fill();
+        ctx.lineWidth = 1.1;
+        ctx.strokeStyle = linea;
+        ctx.stroke();
         ctx.restore();
       });
       if (pasado < duracion) requestAnimationFrame(cuadro);

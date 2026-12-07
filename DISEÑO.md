@@ -18,18 +18,25 @@ Si algo no está definido acá, se consulta antes de inventar.
 
 ## Estilo general
 - **Ilustrado, con margaritas, minimalista.**
-- Ilustraciones de línea fina en el color de títulos, pétalos blancos y centro amarillo suave.
 - Mucho aire, pocas decoraciones por pantalla.
 
+## Ilustraciones
+Referencia de la diseñadora: `referencias/estilo-ilustraciones.jpeg` (fuera del repo).
+- Dibujo de **línea fina, monocromo, casi negro** (`#2F2A26`), trazo parejo y redondeado.
+- **Sin colores de relleno**: el interior es el color del fondo (tapa los cruces, como dibujo a mano).
+- Motivos: **margaritas** de pétalos largos y finos (centro liso o con puntitos), **lavanda** con capullos en pares,
+  **hojas dentadas**, **ramos atados** con tallos que se cruzan, **pradera** de florcitas silvestres.
+- Se generan con `node tools/ilustraciones.js` (color y grosor se cambian ahí).
+
 ## Elementos que se repiten
-- **Separadores entre secciones:** línea ilustrada a mano con una margarita en el centro.
+- **Separadores entre secciones:** tallos con hojitas y una margarita en el centro, mismo estilo de línea.
 
 ## Botones y tarjetas
 - Se mantienen como están: botones redondeados (píldora), tarjetas blancas con bordes redondeados y sombra suave.
 
 ## Movimiento
 - **Animaciones suaves:** apariciones lentas (fade + desplazamiento corto), nada brusco.
-- En vez de confeti, pétalos de margarita que caen despacio.
+- En vez de confeti, pétalos de margarita (línea, sin color) que caen despacio.
 
 ## Pendiente de definir (sección por sección)
 - Portada / sobre
