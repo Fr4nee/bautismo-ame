@@ -4,13 +4,15 @@
  */
 
 const HOJA = "Mensajes";
+const HOJA_PRUEBA = "Pruebas"; // firmas hechas desde la web con ?prueba (no se mezclan con las reales)
 const ENCABEZADOS = ["Fecha", "Nombre", "Mensaje", "Visible"];
 
-function hoja_() {
+function hoja_(prueba) {
+  const nombre = prueba ? HOJA_PRUEBA : HOJA;
   const libro = SpreadsheetApp.getActiveSpreadsheet();
-  let hoja = libro.getSheetByName(HOJA);
+  let hoja = libro.getSheetByName(nombre);
   if (!hoja) {
-    hoja = libro.insertSheet(HOJA);
+    hoja = libro.insertSheet(nombre);
     hoja.appendRow(ENCABEZADOS);
     hoja.setFrozenRows(1);
     hoja.getRange(1, 1, 1, ENCABEZADOS.length).setFontWeight("bold");
@@ -36,7 +38,7 @@ function doPost(e) {
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
-    hoja_().appendRow([new Date(), limpiar_(p.nombre, 80), limpiar_(p.mensaje, 600), true]);
+    hoja_(p.prueba).appendRow([new Date(), limpiar_(p.nombre, 80), limpiar_(p.mensaje, 600), true]);
     return json_({ ok: true });
   } finally {
     lock.releaseLock();
@@ -45,7 +47,8 @@ function doPost(e) {
 
 // Devuelve los mensajes visibles, los más nuevos primero.
 function doGet(e) {
-  const filas = hoja_().getDataRange().getValues().slice(1);
+  const prueba = e && e.parameter && e.parameter.prueba;
+  const filas = hoja_(prueba).getDataRange().getValues().slice(1);
   const mensajes = filas
     .filter((f) => f[3] === true || String(f[3]).toUpperCase() === "TRUE")
     .reverse()

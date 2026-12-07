@@ -60,12 +60,12 @@
   const cupos = parseInt(params.get("cupos"), 10) || 0;
 
   // ---------- Modo prueba (?prueba) ----------
-  // Para revisar la web sin tocar lo real: las firmas no se guardan en la planilla
-  // (solo se ven en pantalla hasta recargar) y el WhatsApp sale marcado como PRUEBA.
+  // Para revisar la web sin tocar lo real: las firmas van a la pestaña "Pruebas" de la
+  // planilla (no al libro real) y el WhatsApp sale marcado como PRUEBA.
   const modoPrueba = params.has("prueba");
   function iniciarModoPrueba() {
     if (!modoPrueba) return;
-    document.body.append(el("div", { class: "aviso-prueba", role: "status", text: "Modo prueba · nada se guarda" }));
+    document.body.append(el("div", { class: "aviso-prueba", role: "status", text: "Modo prueba · firmas de prueba" }));
   }
 
   // ---------- Textos generales ----------
@@ -296,7 +296,7 @@
 
   // ---------- Envío a Google Sheets (Apps Script) ----------
   async function enviarASheets(datos) {
-    if (modoPrueba) return new Promise((r) => setTimeout(r, 400));
+    if (modoPrueba) datos = { ...datos, prueba: "1" }; // va a la pestaña "Pruebas"
     // no-cors: Apps Script no devuelve cabeceras CORS en POST. No se puede leer la
     // respuesta, pero el envío llega. Si hay error de red, fetch lanza excepción.
     await fetch(C.rsvp.appsScriptUrl, {
@@ -333,7 +333,7 @@
     }
     cont.replaceChildren(el("p", { class: "mensajes__vacio", text: "Cargando mensajes…" }));
     try {
-      const r = await fetch(`${C.rsvp.appsScriptUrl}?accion=mensajes`);
+      const r = await fetch(`${C.rsvp.appsScriptUrl}?accion=mensajes${modoPrueba ? "&prueba=1" : ""}`);
       const datos = await r.json();
       const lista = datos.mensajes || [];
       cont.replaceChildren(...(lista.length ? lista.map(tarjetaMensaje) : [el("p", { class: "mensajes__vacio", text: "¡Sé el primero en firmar!" })]));
