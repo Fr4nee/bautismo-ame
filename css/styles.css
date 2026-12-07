@@ -259,6 +259,11 @@ main > .seccion + .seccion::before {
   transition: opacity .3s, transform .3s; max-width: 90vw; text-align: center;
 }
 .toast.visible { opacity: 1; transform: translate(-50%, 0); }
+.aviso-prueba {
+  position: fixed; top: calc(.6rem + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); z-index: 400;
+  background: var(--color-secundario); color: var(--color-linea); padding: .35rem .9rem; border-radius: 999px;
+  font-size: .8rem; font-weight: 600; box-shadow: 0 2px 8px rgba(0,0,0,.12); pointer-events: none; white-space: nowrap;
+}
 .confeti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 120; }
 
 /* ---------- Animaciones ---------- */

@@ -59,6 +59,15 @@
   const invitado = (params.get("invitado") || "").trim().slice(0, 80);
   const cupos = parseInt(params.get("cupos"), 10) || 0;
 
+  // ---------- Modo prueba (?prueba) ----------
+  // Para revisar la web sin tocar lo real: las firmas no se guardan en la planilla
+  // (solo se ven en pantalla hasta recargar) y el WhatsApp sale marcado como PRUEBA.
+  const modoPrueba = params.has("prueba");
+  function iniciarModoPrueba() {
+    if (!modoPrueba) return;
+    document.body.append(el("div", { class: "aviso-prueba", role: "status", text: "Modo prueba · nada se guarda" }));
+  }
+
   // ---------- Textos generales ----------
   function pintarTextos() {
     document.querySelectorAll(".js-nombre").forEach((n) => (n.textContent = C.nombreBebe));
@@ -287,6 +296,7 @@
 
   // ---------- Envío a Google Sheets (Apps Script) ----------
   async function enviarASheets(datos) {
+    if (modoPrueba) return new Promise((r) => setTimeout(r, 400));
     // no-cors: Apps Script no devuelve cabeceras CORS en POST. No se puede leer la
     // respuesta, pero el envío llega. Si hay error de red, fetch lanza excepción.
     await fetch(C.rsvp.appsScriptUrl, {
@@ -302,7 +312,7 @@
     if (!C.rsvp.whatsapp) return ($("#rsvp").hidden = true);
     $("#rsvp-limite").textContent = C.rsvp.fechaLimite ? `Por favor, confirmá antes del ${C.rsvp.fechaLimite}.` : "";
     const quien = invitado ? `Somos ${invitado}. ` : "";
-    const texto = `¡Hola! ${quien}Confirmo asistencia al festejo de ${C.nombreBebe} 🎉`;
+    const texto = `${modoPrueba ? "[PRUEBA] " : ""}¡Hola! ${quien}Confirmo asistencia al festejo de ${C.nombreBebe} 🎉`;
     btn.href = `https://wa.me/${C.rsvp.whatsapp}?text=${encodeURIComponent(texto)}`;
     btn.addEventListener("click", () => confeti(60));
   }
@@ -445,4 +455,5 @@
   iniciarConfirmar();
   iniciarFirmas();
   iniciarRevelar();
+  iniciarModoPrueba();
 })();
