@@ -206,17 +206,14 @@ main > .seccion + .seccion::before {
 .carrusel__puntos button { width: 10px; height: 10px; padding: 0; border-radius: 50%; border: 0; background: var(--color-sobre-osc); cursor: pointer; }
 .carrusel__puntos button[aria-current="true"] { background: var(--color-primario); }
 
-/* ---------- Línea de tiempo ---------- */
-.timeline { list-style: none; margin: 0; padding: 0 0 0 1.5rem; text-align: left; border-left: 2px solid var(--color-sobre-osc); }
-.timeline li { position: relative; padding: 0 0 2rem 1.25rem; }
-.timeline li::before {
-  content: ""; position: absolute; left: calc(-1.5rem - 11px); top: .35rem;
-  width: 14px; height: 14px; border-radius: 50%; background: var(--color-titulos); border: 3px solid var(--color-fondo);
+/* ---------- Carta de los papás ---------- */
+.carta {
+  position: relative; background: var(--color-fondo-alt); border-radius: var(--radio); box-shadow: var(--sombra);
+  padding: 2.5rem 1.75rem 2rem; text-align: left; max-width: 30rem; margin: 0 auto;
 }
-.timeline__cuando { font-size: .85rem; text-transform: uppercase; letter-spacing: .1em; color: var(--color-texto-suave); }
-.timeline__titulo { font-size: 1.15rem; font-weight: 600; margin: .1rem 0; }
-.timeline__texto { margin: 0; }
-.timeline img { margin-top: .5rem; border-radius: 12px; max-height: 260px; object-fit: cover; }
+.carta__flor { position: absolute; top: -22px; left: 50%; width: 44px; height: 44px; margin-left: -22px; }
+.carta__texto p { margin: 0 0 1rem; line-height: 1.75; }
+.carta__firma { font-family: var(--fuente-titulos); font-weight: 500; font-size: 1.3rem; color: var(--color-titulos); text-align: right; margin: 1.5rem 0 0; }
 
 /* ---------- Padrinos ---------- */
 .padrinos { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1.5rem; }

@@ -47,12 +47,16 @@ const CONFIG = {
     { src: "assets/img/mispapis.jpeg", texto: "Con mis papis" },
   ],
 
-  lineaDeTiempo: [
-    { cuando: "Enero 2026", titulo: "¡Llegué al mundo!", texto: "Pesé 3,2 kg y llené la casa de amor.", src: "assets/img/momento-1.svg" }, // EJEMPLO
-    { cuando: "Marzo 2026", titulo: "Mi primera sonrisa", texto: "Y desde ahí no paré de sonreír.", src: "" }, // EJEMPLO
-    { cuando: "Julio 2026", titulo: "Me senté solita", texto: "¡Ahora veo todo desde arriba!", src: "" }, // EJEMPLO
-    { cuando: "Enero 2027", titulo: "¡Cumplo 1 año!", texto: "Y lo quiero festejar con vos.", src: "assets/img/momento-4.svg" }, // EJEMPLO
-  ],
+  // Carta de los papás. Dejá una línea en blanco entre párrafos.
+  carta: {
+    titulo: "Para Amelia",
+    texto: `
+Hace un año llegaste y nos cambiaste la vida para siempre. Cada sonrisa tuya, cada descubrimiento y cada abrazo nos enseñaron una forma nueva de amar.
+
+Hoy queremos celebrar con las personas que más queremos este primer año tan lleno de ternura.
+`, // EJEMPLO
+    firma: "Mamá y Papá", // EJEMPLO
+  },
 
   padrinos: [
     { rol: "Madrina", nombre: "Lucía Fernández", src: "assets/img/padrino-1.svg" }, // EJEMPLO

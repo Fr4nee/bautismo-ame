@@ -24,11 +24,14 @@ Lo marcado como *opcional* se puede dejar vacío: esa parte se oculta sola.
 
 ## 4. Fotos (lo más grandes y nítidas posible; yo las comprimo)
 - [ ] Galería "Mi primer año": entre 4 y 10 fotos, cada una con un texto corto
-- [ ] Línea de tiempo: hitos del año (mes + título + frase corta), con foto *opcional*
 - [ ] Foto de cada padrino/madrina (o de los dos juntos)
 - [ ] **Imagen para compartir por WhatsApp**: horizontal, idealmente 1200 × 630 px (parte del diseño)
 
-## 5. Padrinos
+## 5. Carta de los papás
+- [ ] Texto de la carta para Amelia (2 o 3 párrafos cortos)
+- [ ] Cómo firman (hoy: "Mamá y Papá")
+
+## 5b. Padrinos
 - [ ] Nombre y apellido de la madrina
 - [ ] Nombre y apellido del padrino
 - [ ] ¿Hay más de uno de cada uno?
@@ -45,4 +48,4 @@ Lo marcado como *opcional* se puede dejar vacío: esa parte se oculta sola.
 - [ ] Planilla de Google conectada (ver [apps-script/README.md](apps-script/README.md))
 
 ## 9. Secciones
-- [ ] ¿Hay alguna sección que **no** quieran? (velita, galería, línea de tiempo, padrinos, libro de firmas)
+- [ ] ¿Hay alguna sección que **no** quieran? (velita, galería, carta, padrinos, libro de firmas)

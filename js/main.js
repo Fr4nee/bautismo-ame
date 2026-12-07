@@ -259,23 +259,17 @@
     document.addEventListener("keydown", (e) => e.key === "Escape" && cerrar());
   }
 
-  // ---------- Línea de tiempo y padrinos ----------
-  function pintarTimeline() {
-    const items = C.lineaDeTiempo || [];
-    if (!items.length) return ($("#linea-tiempo").hidden = true);
-    const ol = $("#lista-timeline");
-    items.forEach((it) =>
-      ol.append(
-        el("li", {},
-          el("span", { class: "timeline__cuando", text: it.cuando }),
-          el("h3", { class: "timeline__titulo", text: it.titulo }),
-          it.texto ? el("p", { class: "timeline__texto", text: it.texto }) : null,
-          it.src ? el("img", { src: it.src, alt: it.titulo, loading: "lazy" }) : null
-        )
-      )
-    );
+  // ---------- Carta de los papás ----------
+  function pintarCarta() {
+    const c = C.carta;
+    if (!c || !c.texto) return ($("#carta").hidden = true);
+    $("#carta-titulo").textContent = c.titulo || "";
+    // cada línea en blanco del texto separa un párrafo
+    $("#carta-texto").replaceChildren(...c.texto.trim().split(/\n\s*\n/).map((p) => el("p", { text: p.trim() })));
+    $("#carta-firma").textContent = c.firma ? `— ${c.firma}` : "";
   }
 
+  // ---------- Padrinos ----------
   function pintarPadrinos() {
     const lista = C.padrinos || [];
     if (!lista.length) return ($("#padrinos").hidden = true);
@@ -446,7 +440,7 @@
   iniciarVela();
   pintarGaleria();
   iniciarVisor();
-  pintarTimeline();
+  pintarCarta();
   pintarPadrinos();
   iniciarConfirmar();
   iniciarFirmas();
