@@ -32,7 +32,7 @@ Referencia de la diseñadora: `referencias/estilo-ilustraciones.jpeg` (fuera del
 ## Elementos que se repiten
 - **Secciones de color (bandas):** Faltan, Mi primer año, Mis padrinos y ¿Venís? van en rosa `#C98F8F` a todo el ancho,
   con borde ondulado a mano (arriba y abajo, sin rulitos). Adentro: títulos y dibujos en crema, texto marrón oscuro,
-  botón crema. Dibujos: margaritas de línea y moño (Mi primer año y Mis padrinos van sin dibujos) (referencia: `referencias/secciones-color.jpeg`).
+  botón crema. Único dibujo: el moño de ¿Venís? (las demás bandas van sin dibujos) (referencia: `referencias/secciones-color.jpeg`).
   Entre secciones crema sigue el separador con margarita.
 - **Marco ondulado a mano, sin relleno** (línea rosa #C98F8F, 2 px): en "Pedí un deseo para Amelia".
   Se agrega a cualquier bloque con el atributo data-marco.
