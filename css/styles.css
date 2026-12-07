@@ -42,7 +42,7 @@ body.cerrado { overflow: hidden; }
 
 /* Fondo de margaritas (copiado de la imagen de la diseñadora): cada flor es un
    elemento suelto que se mece despacio. Capa fija detrás de todo. */
-.fondo { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; opacity: .5; }
+.fondo { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; opacity: .3; }
 .portada .fondo { position: absolute; z-index: 0; }
 .portada > :not(.fondo) { position: relative; z-index: 1; }
 .fondo img {
