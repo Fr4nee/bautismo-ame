@@ -229,27 +229,6 @@
     return `https://calendar.google.com/calendar/render?${p}`;
   }
 
-  function generarICS() {
-    const esc = (t) => String(t).replace(/([,;\\])/g, "\\$1").replace(/\n/g, "\\n");
-    const ahora = fmtCal(new Date().toISOString());
-    const lineas = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Invitacion//ES", "CALSCALE:GREGORIAN", "METHOD:PUBLISH"];
-    C.eventos.forEach((ev) => {
-      lineas.push(
-        "BEGIN:VEVENT",
-        `UID:${ev.id}-${fmtCal(ev.inicio)}@invitacion`,
-        `DTSTAMP:${ahora}`,
-        `DTSTART:${fmtCal(ev.inicio)}`,
-        `DTEND:${fmtCal(ev.fin || ev.inicio)}`,
-        `SUMMARY:${esc(ev.titulo)}`,
-        `LOCATION:${esc(`${ev.lugar}, ${ev.direccion}`)}`,
-        "BEGIN:VALARM", "TRIGGER:-P1D", "ACTION:DISPLAY", "DESCRIPTION:Recordatorio", "END:VALARM",
-        "END:VEVENT"
-      );
-    });
-    lineas.push("END:VCALENDAR");
-    return "data:text/calendar;charset=utf-8," + encodeURIComponent(lineas.join("\r\n"));
-  }
-
   function pintarEventos() {
     const cont = $("#lista-eventos");
     C.eventos.forEach((ev) => {
@@ -278,7 +257,6 @@
         )
       );
     });
-    $("#btn-ics").href = generarICS();
   }
 
   // ---------- Velita ----------
