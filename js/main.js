@@ -39,20 +39,6 @@
     toastTimer = setTimeout(() => t.classList.remove("visible"), 2800);
   }
 
-  async function copiar(texto) {
-    try {
-      await navigator.clipboard.writeText(texto);
-    } catch {
-      const ta = el("textarea", { style: "position:fixed;opacity:0" });
-      ta.value = texto;
-      document.body.append(ta);
-      ta.select();
-      document.execCommand("copy");
-      ta.remove();
-    }
-    toast("¡Copiado!");
-  }
-
   function placeholder(texto) {
     return el("div", { class: "placeholder-img", text: texto || "Foto" });
   }
@@ -83,7 +69,6 @@
         ? `¡Hola ${invitado}! Reservamos ${cupos} ${cupos === 1 ? "lugar" : "lugares"} para ustedes.`
         : `¡Hola ${invitado}!`;
       s.hidden = false;
-      $("#rsvp-nombre").value = invitado;
     }
   }
 
@@ -300,37 +285,6 @@
     );
   }
 
-  // ---------- Info y regalos ----------
-  function pintarInfo() {
-    const d = C.dressCode || {};
-    const info = C.infoUtil || [];
-    if (!d.texto && !info.length) return ($("#info").hidden = true);
-    $("#dress-titulo").textContent = d.titulo || "Información útil";
-    $("#dress-texto").textContent = d.texto || "";
-    info.forEach((t) => $("#lista-info").append(el("li", { text: t })));
-  }
-
-  function pintarRegalos() {
-    const r = C.regalos;
-    if (!r || (!r.alias && !r.cbu && !r.listaUrl)) return ($("#regalos").hidden = true);
-    $("#regalos-texto").textContent = r.texto || "";
-    const cont = $("#datos-banco");
-    const fila = (label, valor, copiable) =>
-      el("div", { class: "dato" },
-        el("div", {}, el("span", { class: "dato__label", text: label }), el("span", { class: "dato__valor", text: valor })),
-        copiable ? el("button", { class: "btn btn--chico btn--secundario", text: "Copiar", onclick: () => copiar(valor) }) : null
-      );
-    if (r.alias) cont.append(fila("Alias", r.alias, true));
-    if (r.cbu) cont.append(fila("CBU / CVU", r.cbu, true));
-    if (r.titular) cont.append(fila("Titular", r.titular));
-    if (r.banco) cont.append(fila("Banco", r.banco));
-    if (!cont.children.length) cont.hidden = true;
-    if (r.listaUrl) {
-      $("#regalos-lista").href = r.listaUrl;
-      $("#regalos-lista").hidden = false;
-    }
-  }
-
   // ---------- Envío a Google Sheets (Apps Script) ----------
   async function enviarASheets(datos) {
     // no-cors: Apps Script no devuelve cabeceras CORS en POST. No se puede leer la
@@ -342,89 +296,15 @@
     });
   }
 
-  // ---------- Confirmación de asistencia ----------
-  function iniciarRSVP() {
-    const form = $("#form-rsvp");
-    const err = $("#rsvp-error");
-    const hayScript = Boolean(C.rsvp.appsScriptUrl);
+  // ---------- Confirmar asistencia (WhatsApp) ----------
+  function iniciarConfirmar() {
+    const btn = $("#btn-confirmar");
+    if (!C.rsvp.whatsapp) return ($("#rsvp").hidden = true);
     $("#rsvp-limite").textContent = C.rsvp.fechaLimite ? `Por favor, confirmá antes del ${C.rsvp.fechaLimite}.` : "";
-
-    // Sin planilla configurada: el botón principal manda por WhatsApp
-    if (!hayScript) {
-      $("#rsvp-enviar").hidden = true;
-      $("#rsvp-whatsapp").classList.remove("btn--secundario");
-    }
-    if (!C.rsvp.whatsapp) $("#rsvp-whatsapp").hidden = true;
-
-    const cantidades = $("#rsvp-cantidades");
-    form.addEventListener("change", () => {
-      cantidades.hidden = form.asistencia.value === "No";
-    });
-
-    function leer() {
-      const d = Object.fromEntries(new FormData(form));
-      d.nombre = (d.nombre || "").trim();
-      d.adultos = d.asistencia === "Sí" ? Math.max(0, parseInt(d.adultos, 10) || 0) : 0;
-      d.ninos = d.asistencia === "Sí" ? Math.max(0, parseInt(d.ninos, 10) || 0) : 0;
-      return d;
-    }
-    function validar(d) {
-      let msg = "";
-      if (!d.nombre) msg = "Escribí tu nombre, por favor.";
-      else if (d.asistencia === "Sí" && d.adultos + d.ninos < 1) msg = "Indicá cuántas personas vienen.";
-      else if (cupos && d.asistencia === "Sí" && d.adultos + d.ninos > cupos)
-        msg = `La invitación es para ${cupos} ${cupos === 1 ? "persona" : "personas"}.`;
-      err.textContent = msg;
-      err.hidden = !msg;
-      return !msg;
-    }
-    function mostrarGracias(d, porWhatsapp) {
-      form.hidden = true;
-      $("#rsvp-gracias-texto").textContent =
-        d.asistencia === "Sí"
-          ? `¡Qué alegría, ${d.nombre}! Te esperamos.${porWhatsapp ? " Enviá el mensaje de WhatsApp para terminar." : ""}`
-          : `Gracias por avisarnos, ${d.nombre}. ¡Te vamos a extrañar!${porWhatsapp ? " Enviá el mensaje de WhatsApp para terminar." : ""}`;
-      $("#rsvp-gracias").hidden = false;
-      if (d.asistencia === "Sí") confeti(200);
-    }
-
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const d = leer();
-      if (!validar(d)) return;
-      if (!hayScript) return enviarWhatsapp(d);
-      const btn = $("#rsvp-enviar");
-      btn.disabled = true;
-      btn.textContent = "Enviando…";
-      try {
-        await enviarASheets({ tipo: "rsvp", invitadoLink: invitado, ...d });
-        mostrarGracias(d, false);
-      } catch {
-        err.textContent = "No se pudo enviar. Probá de nuevo o confirmá por WhatsApp.";
-        err.hidden = false;
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Confirmar";
-      }
-    });
-
-    function enviarWhatsapp(d) {
-      let txt = `¡Hola! Soy ${d.nombre}. `;
-      if (d.asistencia === "Sí") {
-        txt += `Confirmo asistencia al bautismo y cumple de ${C.nombreBebe} 🎉\nAdultos: ${d.adultos}\nNiños: ${d.ninos}`;
-        if (d.restricciones) txt += `\nRestricciones: ${d.restricciones}`;
-      } else {
-        txt += `Lamentablemente no voy a poder ir al bautismo y cumple de ${C.nombreBebe}.`;
-      }
-      if (d.mensaje) txt += `\n\n${d.mensaje}`;
-      window.open(`https://wa.me/${C.rsvp.whatsapp}?text=${encodeURIComponent(txt)}`, "_blank", "noopener");
-      mostrarGracias(d, true);
-    }
-
-    $("#rsvp-whatsapp").addEventListener("click", () => {
-      const d = leer();
-      if (validar(d)) enviarWhatsapp(d);
-    });
+    const quien = invitado ? `Somos ${invitado}. ` : "";
+    const texto = `¡Hola! ${quien}Confirmo asistencia al festejo de ${C.nombreBebe} 🎉`;
+    btn.href = `https://wa.me/${C.rsvp.whatsapp}?text=${encodeURIComponent(texto)}`;
+    btn.addEventListener("click", () => confeti(200));
   }
 
   // ---------- Libro de firmas ----------
@@ -556,9 +436,7 @@
   iniciarVisor();
   pintarTimeline();
   pintarPadrinos();
-  pintarInfo();
-  pintarRegalos();
-  iniciarRSVP();
+  iniciarConfirmar();
   iniciarFirmas();
   iniciarRevelar();
 })();

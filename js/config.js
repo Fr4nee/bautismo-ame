@@ -9,20 +9,9 @@ const CONFIG = {
   frase: "Con mucha alegría queremos compartir con vos este día tan especial.", // EJEMPLO
 
   // Fecha/hora de referencia para la cuenta regresiva (formato ISO con zona horaria de Argentina -03:00)
-  fechaCuentaRegresiva: "2027-03-14T10:00:00-03:00", // EJEMPLO
+  fechaCuentaRegresiva: "2027-03-14T12:30:00-03:00", // EJEMPLO
 
   eventos: [
-    {
-      id: "bautismo",
-      titulo: "Bautismo",
-      icono: "🕊️",
-      lugar: "Parroquia Nuestra Señora de Luján", // EJEMPLO
-      direccion: "Av. Siempre Viva 123, Buenos Aires", // EJEMPLO
-      inicio: "2027-03-14T10:00:00-03:00", // EJEMPLO
-      fin: "2027-03-14T11:00:00-03:00", // EJEMPLO
-      nota: "Les pedimos llegar 15 minutos antes.", // EJEMPLO
-      mostrarMapa: true,
-    },
     {
       id: "festejo",
       titulo: "Festejo de cumple",
@@ -36,13 +25,12 @@ const CONFIG = {
     },
   ],
 
-  // Confirmación de asistencia
+  // Confirmación de asistencia: el botón abre WhatsApp con el mensaje armado
   rsvp: {
     fechaLimite: "1 de marzo", // EJEMPLO (texto libre)
     whatsapp: "5491100000000", // EJEMPLO: código de país + número, sin + ni espacios
     // URL de la app web de Google Apps Script (ver apps-script/README.md).
-    // Si queda vacía, las confirmaciones se envían solo por WhatsApp
-    // y el libro de firmas muestra un aviso.
+    // Se usa para el libro de firmas; si queda vacía, muestra un aviso.
     appsScriptUrl: "",
   },
 
@@ -71,25 +59,6 @@ const CONFIG = {
     { rol: "Madrina", nombre: "Lucía Fernández", src: "assets/img/padrino-1.svg" }, // EJEMPLO
     { rol: "Padrino", nombre: "Martín González", src: "assets/img/padrino-2.svg" }, // EJEMPLO
   ],
-
-  dressCode: {
-    titulo: "Código de vestimenta",
-    texto: "Elegante sport. ¡Los chicos, cómodos para jugar!", // EJEMPLO
-  },
-
-  infoUtil: [
-    "Hay estacionamiento en el salón.", // EJEMPLO
-    "Habrá espacio de juegos para los más chicos.", // EJEMPLO
-  ],
-
-  regalos: {
-    texto: "Tu presencia es nuestro mejor regalo. Si querés hacernos un presente, podés colaborar acá:", // EJEMPLO
-    alias: "ame.bautismo.mp", // EJEMPLO
-    cbu: "0000003100000000000000", // EJEMPLO (opcional)
-    titular: "Juan Pérez", // EJEMPLO
-    banco: "Mercado Pago", // EJEMPLO (opcional)
-    listaUrl: "", // opcional: link a lista de regalos
-  },
 
   cierre: "¡Te esperamos!",
 };

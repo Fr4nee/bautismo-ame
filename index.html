@@ -65,12 +65,12 @@
       <p class="cuenta__fin" id="cuenta-fin" hidden>¡Hoy es el gran día! 🎉</p>
     </section>
 
-    <!-- ============ EVENTOS (bautismo + festejo) ============ -->
+    <!-- ============ EVENTO (festejo) ============ -->
     <section class="seccion revelar" id="eventos">
       <h2 class="titulo-seccion">¿Cuándo y dónde?</h2>
       <div class="eventos" id="lista-eventos"></div>
       <div class="calendario">
-        <p>¿Usás iPhone u Outlook? Agendá los dos eventos juntos:</p>
+        <p>¿Usás iPhone u Outlook? Agendalo acá:</p>
         <div class="botones">
           <a class="btn btn--secundario" id="btn-ics" download="invitacion.ics">📅 Agregar al calendario</a>
         </div>
@@ -110,57 +110,12 @@
       <div class="padrinos" id="lista-padrinos"></div>
     </section>
 
-    <!-- ============ INFO ÚTIL ============ -->
-    <section class="seccion revelar" id="info">
-      <h2 class="titulo-seccion" id="dress-titulo"></h2>
-      <p id="dress-texto"></p>
-      <ul class="info-util" id="lista-info"></ul>
-    </section>
-
-    <!-- ============ REGALOS ============ -->
-    <section class="seccion revelar" id="regalos">
-      <h2 class="titulo-seccion">Regalos</h2>
-      <p id="regalos-texto"></p>
-      <div class="datos-banco" id="datos-banco"></div>
-      <a class="btn btn--secundario" id="regalos-lista" target="_blank" rel="noopener" hidden>Ver lista de regalos</a>
-    </section>
-
     <!-- ============ CONFIRMAR ASISTENCIA ============ -->
     <section class="seccion revelar" id="rsvp">
-      <h2 class="titulo-seccion">Confirmá tu asistencia</h2>
+      <h2 class="titulo-seccion">¿Venís?</h2>
       <p id="rsvp-limite"></p>
-      <form class="formulario" id="form-rsvp" novalidate>
-        <label>Nombre y apellido / familia
-          <input type="text" name="nombre" id="rsvp-nombre" required autocomplete="name">
-        </label>
-        <fieldset class="opciones">
-          <legend>¿Venís?</legend>
-          <label><input type="radio" name="asistencia" value="Sí" checked> ¡Sí, voy!</label>
-          <label><input type="radio" name="asistencia" value="No"> No puedo ir</label>
-        </fieldset>
-        <div class="fila" id="rsvp-cantidades">
-          <label>Adultos
-            <input type="number" name="adultos" min="0" max="20" value="1" inputmode="numeric">
-          </label>
-          <label>Niños
-            <input type="number" name="ninos" min="0" max="20" value="0" inputmode="numeric">
-          </label>
-        </div>
-        <label>Restricciones alimentarias (opcional)
-          <input type="text" name="restricciones" placeholder="Celíaco, vegetariano…">
-        </label>
-        <label>Mensaje (opcional)
-          <textarea name="mensaje" rows="3"></textarea>
-        </label>
-        <p class="form-error" id="rsvp-error" role="alert" hidden></p>
-        <div class="botones">
-          <button type="submit" class="btn" id="rsvp-enviar">Confirmar</button>
-          <button type="button" class="btn btn--secundario" id="rsvp-whatsapp">Confirmar por WhatsApp</button>
-        </div>
-      </form>
-      <div class="gracias" id="rsvp-gracias" hidden>
-        <p class="gracias__titulo">¡Gracias!</p>
-        <p id="rsvp-gracias-texto"></p>
+      <div class="botones">
+        <a class="btn btn--grande" id="btn-confirmar" target="_blank" rel="noopener">Confirmo asistencia</a>
       </div>
     </section>
 
