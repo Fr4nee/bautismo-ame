@@ -39,6 +39,17 @@ body {
   font-optical-sizing: auto;
 }
 body.cerrado { overflow: hidden; }
+
+/* Fondo ilustrado (margaritas) sobre el color base. Capa fija: en el celular queda
+   quieto mientras se scrollea (background-attachment: fixed no anda en iPhone). */
+body::before, .portada {
+  background: var(--color-fondo) url("../assets/img/fondo.jpg") center top / cover no-repeat;
+}
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+/* Pantallas anchas (compu): se repite a lo ancho para que las flores no queden gigantes */
+@media (min-aspect-ratio: 3 / 4) {
+  body::before, .portada { background-size: auto 100%; background-repeat: repeat-x; }
+}
 img { max-width: 100%; display: block; }
 [hidden] { display: none !important; }
 
@@ -88,7 +99,6 @@ main > .seccion + .seccion::before {
 .portada {
   position: fixed; inset: 0; z-index: 100;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.5rem;
-  background: var(--color-fondo);
   transition: opacity 1s var(--suave) 1.2s, visibility 0s linear 2.2s;
 }
 .portada.abierta { opacity: 0; visibility: hidden; }
