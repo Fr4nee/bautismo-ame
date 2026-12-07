@@ -59,8 +59,8 @@ Hoy queremos celebrar con las personas que más queremos este primer año tan ll
   },
 
   padrinos: [
-    { rol: "Madrina", nombre: "Lucía Fernández", src: "assets/img/padrino-1.svg" }, // EJEMPLO
-    { rol: "Padrino", nombre: "Martín González", src: "assets/img/padrino-2.svg" }, // EJEMPLO
+    { rol: "Madrina", nombre: "Rocío", src: "assets/img/madrina.jpeg" },
+    { rol: "Padrino", nombre: "Martín", src: "assets/img/padrino.jpeg" },
   ],
 
   cierre: "¡Te esperamos!",

@@ -217,7 +217,7 @@ main > .seccion + .seccion::before {
 
 /* ---------- Padrinos ---------- */
 .padrinos { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1.5rem; }
-.padrino img, .padrino .placeholder-img { width: 140px; height: 140px; aspect-ratio: 1; border-radius: 50%; object-fit: cover; margin: 0 auto .75rem; box-shadow: var(--sombra); }
+.padrino img, .padrino .placeholder-img { width: 140px; height: 140px; aspect-ratio: 1; border-radius: 50%; object-fit: cover; object-position: 50% 15%; margin: 0 auto .75rem; box-shadow: var(--sombra); }
 .padrino__rol { text-transform: uppercase; letter-spacing: .15em; font-size: .8rem; color: var(--color-texto-suave); margin: 0; }
 .padrino__nombre { font-size: 1.1rem; font-weight: 600; margin: 0; }
 
