@@ -30,6 +30,10 @@ Referencia de la diseñadora: `referencias/estilo-ilustraciones.jpeg` (fuera del
 - Se generan con `node tools/ilustraciones.js` (color y grosor se cambian ahí).
 
 ## Elementos que se repiten
+- **Secciones de color (bandas):** Faltan, Mi primer año, Mis padrinos y ¿Venís? van en rosa `#C98F8F` a todo el ancho,
+  con borde ondulado a mano con rulitos (arriba y abajo). Adentro: títulos y dibujos en crema, texto marrón oscuro,
+  botón crema. Dibujos: margaritas de línea, ramitas y moño (referencia: `referencias/secciones-color.jpeg`).
+  Entre secciones crema sigue el separador con margarita.
 - **Fondo:** color base `#FEFCE9` con margaritas pintadas (pétalo blanco, centro amarillo) en las posiciones
   de la imagen de la diseñadora (`referencias/fondo-original.jpeg`). Opacidad 30 % y se mecen muy despacio (±7°).
   Se generan con `tools/ilustraciones.js`; posiciones en `FLORES_FONDO` (js/main.js).

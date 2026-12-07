@@ -223,3 +223,66 @@ function margaritaPintada(petalos, anchoPetalo, semillaPropia) {
 }
 guardar("margarita-fondo.svg", margaritaPintada(9, 0.5, 21));
 guardar("margarita-fondo-chica.svg", margaritaPintada(10, 0.36, 33));
+
+// ---------- 7) Piezas para las secciones de color ----------
+// Se usan como "máscara" en CSS (forma en negro) para pintarlas del color que haga falta
+// (crema sobre el rosa). Por eso van en negro y sin rellenos.
+const M = (g = 2) => `stroke="#000" stroke-width="${g}" stroke-linecap="round" stroke-linejoin="round" fill="none"`;
+
+// Borde ondulado dibujado a mano, con rulitos (arriba de cada banda de color). Se repite a lo ancho.
+semilla = 41;
+{
+  const W = 400, base = 30;
+  const y = (x) => base + 3.2 * Math.sin((x / 100) * Math.PI * 2) + 1.2 * Math.sin((x / 37) * Math.PI * 2 + 1);
+  let d = `M0 ${f(y(0))}`;
+  for (let x = 4; x <= W; x += 4) d += ` L${x} ${f(y(x))}`;
+  let s = `<path d="${d} L${W} 48 L0 48Z" fill="#000"/>`;
+  // rulitos que salen del borde
+  for (const x of [70, 255]) {
+    const y0 = y(x);
+    s += `<path d="M${x - 10} ${f(y0)} C${x - 4} ${f(y0 - 14)} ${x + 12} ${f(y0 - 16)} ${x + 9} ${f(y0 - 6)} C${x + 6} ${f(y0 + 2)} ${x - 6} ${f(y0 - 2)} ${x - 2} ${f(y0 - 10)} C${x + 2} ${f(y0 - 16)} ${x + 16} ${f(y0 - 10)} ${x + 20} ${f(y0 + 1)}" ${M(2.2)}/>`;
+  }
+  guardar("borde.svg", svg(W, 48, s));
+}
+
+// Moño de cinta (sección ¿Venís?)
+{
+  let s = "";
+  s += `<path d="M80 34 C64 10 30 6 26 22 C22 38 52 42 80 34Z" ${M(2.2)}/>`;
+  s += `<path d="M80 34 C96 10 130 6 134 22 C138 38 108 42 80 34Z" ${M(2.2)}/>`;
+  s += `<path d="M73 34 C73 28 87 28 87 34 C87 40 73 40 73 34Z" ${M(2.2)}/>`;
+  s += `<path d="M76 38 C68 52 50 60 30 64 C18 66 8 62 4 56" ${M(2)}/>`;
+  s += `<path d="M84 38 C92 54 112 62 132 62 C144 62 152 58 156 50" ${M(2)}/>`;
+  guardar("mono.svg", svg(160, 72, s));
+}
+
+// Ramita con hojitas (galería, a los costados del título)
+semilla = 43;
+{
+  let s = `<path d="M8 76 Q28 46 66 10" ${M(1.8)}/>`;
+  for (let i = 0; i < 5; i++) {
+    const t = 0.2 + i * 0.16;
+    const p = cuad([8, 76], [28, 46], [66, 10], t);
+    for (const lado of [-1, 1]) {
+      const a = p.ang + lado * 48, l = 11 - i;
+      s += `<path d="M0 0 Q${f(l * 0.5)} ${f(-l * 0.42)} ${f(l)} 0 Q${f(l * 0.5)} ${f(l * 0.42)} 0 0Z" transform="translate(${f(p.x)} ${f(p.y)}) rotate(${f(a)})" ${M(1.4)}/>`;
+    }
+  }
+  s += `<ellipse cx="68" cy="7" rx="3" ry="5" transform="rotate(42 68 7)" ${M(1.5)}/>`;
+  guardar("ramita.svg", svg(80, 80, s));
+}
+
+// Margarita solo línea (sin relleno) para pintar de cualquier color
+semilla = 47;
+{
+  const cx = 50, cy = 50, R = 46, rc = R * 0.24;
+  let s = "";
+  for (let i = 0; i < 16; i++) {
+    const ang = (i * 360) / 16 + entre(-4, 4);
+    const largo = R * entre(0.66, 0.74), ancho = R * entre(0.11, 0.13);
+    const dist = rc + largo / 2 + R * 0.03;
+    s += `<ellipse cx="${cx}" cy="${f(cy - dist)}" rx="${f(ancho)}" ry="${f(largo / 2)}" transform="rotate(${f(ang)} ${cx} ${cy})" ${M(2)}/>`;
+  }
+  s += `<circle cx="${cx}" cy="${cy}" r="${f(rc)}" ${M(2)}/>`;
+  guardar("margarita-linea.svg", svg(100, 100, s));
+}

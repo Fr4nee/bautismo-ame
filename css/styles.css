@@ -77,6 +77,53 @@ main > .seccion + .seccion::before {
   margin: 0 auto 3rem; background: url("../assets/img/separador.svg") center / contain no-repeat;
 }
 
+/* ---------- Secciones de color (bandas) ----------
+   Fondo rosa a todo el ancho, bordes ondulados dibujados a mano y dibujos en crema.
+   Para cambiar qué secciones van de color: clase "seccion--color" en index.html. */
+:root { --color-banda: var(--color-primario); }
+main > .seccion.seccion--color {
+  position: relative; max-width: none; margin: 48px 0;
+  padding-inline: max(1.5rem, calc((100% - var(--ancho-max)) / 2 + 1.5rem));
+  background: var(--color-banda); color: var(--color-linea);
+  --color-texto-suave: #4a3a36;
+}
+main > .seccion.seccion--color::before,
+main > .seccion.seccion--color::after {
+  content: ""; position: absolute; left: 0; right: 0; height: 48px; width: auto; margin: 0; aspect-ratio: auto;
+  background: var(--color-banda);
+  -webkit-mask: url("../assets/img/borde.svg") left bottom / 400px 48px repeat-x;
+          mask: url("../assets/img/borde.svg") left bottom / 400px 48px repeat-x;
+}
+main > .seccion.seccion--color::before { top: -47px; }
+main > .seccion.seccion--color::after { bottom: -47px; transform: scale(-1, -1); }
+main > .seccion--color + .seccion::before { display: none; }
+.seccion--color .titulo-seccion { color: var(--color-fondo); }
+.seccion--color .btn { background: var(--color-fondo); border-color: var(--color-fondo); color: var(--color-primario-osc); }
+.seccion--color .btn:hover { background: #fff; border-color: #fff; }
+.seccion--color .carrusel__puntos button { background: rgba(254, 252, 233, .5); }
+.seccion--color .carrusel__puntos button[aria-current="true"] { background: var(--color-fondo); }
+.seccion--color .foto figcaption { color: var(--color-linea); }
+
+/* Dibujos de línea en crema (se pintan con máscara) */
+.dibujo {
+  display: block; background: var(--color-fondo); pointer-events: none;
+  -webkit-mask: var(--dibujo) center / contain no-repeat; mask: var(--dibujo) center / contain no-repeat;
+}
+.dibujo--margarita { --dibujo: url("../assets/img/margarita-linea.svg"); width: 54px; height: 54px; }
+.dibujo--ramita { --dibujo: url("../assets/img/ramita.svg"); width: 64px; height: 64px; }
+.dibujo--mono { --dibujo: url("../assets/img/mono.svg"); width: 130px; height: 59px; margin: 0 auto .5rem; }
+.dibujo--arriba-izq, .dibujo--arriba-der, .dibujo--abajo-izq, .dibujo--abajo-der { position: absolute; }
+.dibujo--arriba-izq { top: 1rem; left: 1rem; }
+.dibujo--arriba-der { top: 1rem; right: 1rem; }
+.dibujo--abajo-izq { bottom: 1rem; left: 1rem; }
+.dibujo--abajo-der { bottom: 1rem; right: 1rem; }
+.dibujo--ramita.dibujo--arriba-der { transform: scaleX(-1); }
+.dibujo--margarita.dibujo--abajo-der, .dibujo--margarita.dibujo--abajo-izq { width: 40px; height: 40px; }
+@media (min-width: 900px) {
+  .dibujo--arriba-izq, .dibujo--abajo-izq { left: calc((100% - var(--ancho-max)) / 2); }
+  .dibujo--arriba-der, .dibujo--abajo-der { right: calc((100% - var(--ancho-max)) / 2); }
+}
+
 .revelar { opacity: 0; transform: translateY(16px); transition: opacity 1.2s var(--suave), transform 1.2s var(--suave); }
 .revelar.visible { opacity: 1; transform: none; }
 
