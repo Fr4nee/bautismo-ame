@@ -28,8 +28,8 @@ Lo marcado como *opcional* se puede dejar vacío: esa parte se oculta sola.
 - [ ] **Imagen para compartir por WhatsApp**: horizontal, idealmente 1200 × 630 px (parte del diseño)
 
 ## 5. Carta de los papás
-- [ ] Texto de la carta para Amelia (2 o 3 párrafos cortos)
-- [ ] Cómo firman (hoy: "Mamá y Papá")
+- [x] Texto de la carta para Amelia
+- [x] Firma: "Mamá y Papá"
 
 ## 5b. Padrinos
 - [ ] Nombre y apellido de la madrina

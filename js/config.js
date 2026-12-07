@@ -51,11 +51,11 @@ const CONFIG = {
   carta: {
     titulo: "Para Amelia",
     texto: `
-Hace un año llegaste y nos cambiaste la vida para siempre. Cada sonrisa tuya, cada descubrimiento y cada abrazo nos enseñaron una forma nueva de amar.
+Amelia, mucho antes de conocerte ya tenías un lugar en nuestras vidas. Te imaginábamos y soñábamos con tu llegada. Hoy sabemos que la realidad superó todos nuestros sueños.
 
-Hoy queremos celebrar con las personas que más queremos este primer año tan lleno de ternura.
-`, // EJEMPLO
-    firma: "Mamá y Papá", // EJEMPLO
+Te amamos
+`,
+    firma: "Mamá y Papá",
   },
 
   padrinos: [
