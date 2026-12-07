@@ -43,8 +43,9 @@ Referencia de la diseñadora: `referencias/estilo-ilustraciones.jpeg` (fuera del
 - Se mantienen como están: botones redondeados (píldora), tarjetas blancas con bordes redondeados y sombra suave.
 
 ## Vista previa de WhatsApp
-- Tarjeta 1200 × 630 diseñada por la diseñadora (`assets/img/og.jpg`; original en `referencias/og-disenadora-original.jpeg`):
-  ramo, "Amelia" en rosa, "¡Te llegó una invitación!" y "Tocá acá para abrirla". Todo centrado.
+- Tarjeta 1200 × 630 (`assets/img/og.jpg`, fuente `tools/og.html`), adaptada del diseño de la diseñadora
+  (`referencias/og-disenadora-original.jpeg`): solo ramo + "Amelia", grandes y en el cuadrado central, línea más
+  gruesa y sin letra chica, porque WhatsApp suele mostrar una miniatura cuadrada muy chica (los textos ya van al lado).
 
 ## Movimiento
 - **Animaciones suaves:** apariciones lentas (fade + desplazamiento corto), nada brusco.

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<!-- Tarjeta para la vista previa de WhatsApp (1200 × 630), adaptada del diseño de la diseñadora
+     (referencias/og-disenadora-original.jpeg) para que se lea en la miniatura cuadrada y chica
+     que muestra WhatsApp: todo dentro del cuadrado central, sin letra chica, línea más gruesa.
+     Para regenerarla (con el servidor local andando en el puerto 5500):
+       chrome --headless=new --hide-scrollbars --virtual-time-budget=6000 --window-size=1200,630
+              --screenshot=og.png http://localhost:5500/tools/og.html
+     y después pasar og.png a JPG como assets/img/og.jpg. -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oooh+Baby&display=block">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; background: #fefce9; }
+  .tarjeta { width: 1200px; height: 630px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .ramo { width: 262px; height: 371px; margin-bottom: -26px; }
+  .ramo svg { width: 100%; height: 100%; }
+  /* línea más gruesa que en la web para que no desaparezca al achicarse */
+  .ramo svg [stroke] { stroke-width: 3.4px; }
+  .nombre { font-family: "Oooh Baby", cursive; color: #d4515f; font-size: 188px; line-height: 1;
+    -webkit-text-stroke: 3px #d4515f; padding: 0 20px; }
+</style>
+</head>
+<body>
+  <div class="tarjeta">
+    <div class="ramo" id="ramo"></div>
+    <p class="nombre">Amelia</p>
+  </div>
+  <script>
+    // el ramo va "en línea" para poder engrosar el trazo
+    fetch("../assets/img/ramo.svg").then((r) => r.text()).then((t) => (document.getElementById("ramo").innerHTML = t));
+  </script>
+</body>
+</html>
