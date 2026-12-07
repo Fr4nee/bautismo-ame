@@ -42,6 +42,11 @@ Referencia de la diseñadora: `referencias/estilo-ilustraciones.jpeg` (fuera del
 ## Botones y tarjetas
 - Se mantienen como están: botones redondeados (píldora), tarjetas blancas con bordes redondeados y sombra suave.
 
+## Vista previa de WhatsApp
+- Tarjeta 1200 × 630 (`assets/img/og.jpg`, fuente `tools/og.html`): "Te llegó una invitación", "Mi bautismo y mi primer añito",
+  "Ame" en WindSong, la fecha, dos ramos a los costados y la onda rosa abajo. Lo importante va al centro
+  (WhatsApp a veces la recorta cuadrada).
+
 ## Movimiento
 - **Animaciones suaves:** apariciones lentas (fade + desplazamiento corto), nada brusco.
 - En vez de confeti, pétalos de margarita (línea, sin color) que caen despacio.
@@ -49,4 +54,3 @@ Referencia de la diseñadora: `referencias/estilo-ilustraciones.jpeg` (fuera del
 ## Pendiente de definir (sección por sección)
 - Portada / sobre
 - Cada sección en particular
-- Imagen para compartir por WhatsApp (1200 × 630)

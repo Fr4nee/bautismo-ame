@@ -25,7 +25,7 @@ Lo marcado como *opcional* se puede dejar vacío: esa parte se oculta sola.
 ## 4. Fotos (lo más grandes y nítidas posible; yo las comprimo)
 - [ ] Galería "Mi primer año": entre 4 y 10 fotos, cada una con un texto corto
 - [ ] Foto de cada padrino/madrina (o de los dos juntos)
-- [ ] **Imagen para compartir por WhatsApp**: horizontal, idealmente 1200 × 630 px (parte del diseño)
+- [x] **Imagen para compartir por WhatsApp** (assets/img/og.jpg, se arma desde tools/og.html)
 
 ## 5. Carta de los papás
 - [x] Texto de la carta para Amelia
