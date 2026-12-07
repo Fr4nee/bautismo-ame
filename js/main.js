@@ -68,6 +68,33 @@
     document.body.append(el("div", { class: "aviso-prueba", role: "status", text: "Modo prueba · firmas de prueba" }));
   }
 
+  // ---------- Fondo de margaritas ----------
+  // Posiciones y tamaños copiados de la imagen de fondo (737 × 1600 px).
+  const FLORES_FONDO = [
+    { x: 0, y: 220, d: 250, chica: false },
+    { x: 715, y: 258, d: 370, chica: false },
+    { x: 502, y: 514, d: 124, chica: true },
+    { x: 150, y: 893, d: 200, chica: true },
+    { x: 730, y: 965, d: 350, chica: false },
+    { x: 60, y: 1465, d: 390, chica: false },
+    { x: 543, y: 1406, d: 144, chica: true },
+  ];
+  function pintarFondo(contenedor) {
+    const capa = el("div", { class: "fondo", "aria-hidden": "true" });
+    FLORES_FONDO.forEach((fl, i) => {
+      const img = el("img", { src: `assets/img/margarita-fondo${fl.chica ? "-chica" : ""}.svg`, alt: "" });
+      // tamaño según el ancho (celular) sin pasarse en pantallas anchas
+      img.style.width = `min(${((fl.d / 737) * 100).toFixed(2)}vw, ${((fl.d / 1600) * 100).toFixed(2)}vh)`;
+      img.style.left = `${((fl.x / 737) * 100).toFixed(2)}%`;
+      img.style.top = `${((fl.y / 1600) * 100).toFixed(2)}%`;
+      img.style.setProperty("--giro", `${(i * 47) % 360}deg`);
+      img.style.setProperty("--dur", `${9 + (i % 4) * 1.5}s`);
+      img.style.setProperty("--retraso", `${-i * 2.3}s`);
+      capa.append(img);
+    });
+    contenedor.prepend(capa);
+  }
+
   // ---------- Textos generales ----------
   function pintarTextos() {
     document.querySelectorAll(".js-nombre").forEach((n) => (n.textContent = C.nombreBebe));
@@ -481,6 +508,8 @@
   }
 
   // ---------- Arranque ----------
+  pintarFondo(document.body);
+  pintarFondo($("#portada"));
   pintarTextos();
   iniciarSobre();
   iniciarCuenta();

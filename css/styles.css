@@ -40,15 +40,18 @@ body {
 }
 body.cerrado { overflow: hidden; }
 
-/* Fondo ilustrado (margaritas) sobre el color base. Capa fija: en el celular queda
-   quieto mientras se scrollea (background-attachment: fixed no anda en iPhone). */
-body::before, .portada {
-  background: var(--color-fondo) url("../assets/img/fondo.jpg") center top / cover no-repeat;
+/* Fondo de margaritas (copiado de la imagen de la diseñadora): cada flor es un
+   elemento suelto que se mece despacio. Capa fija detrás de todo. */
+.fondo { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; opacity: .5; }
+.portada .fondo { position: absolute; z-index: 0; }
+.portada > :not(.fondo) { position: relative; z-index: 1; }
+.fondo img {
+  position: absolute; height: auto; translate: -50% -50%; rotate: var(--giro, 0deg);
+  animation: mecer var(--dur, 10s) ease-in-out var(--retraso, 0s) infinite alternate;
 }
-body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; }
-/* Pantallas anchas (compu): se repite a lo ancho para que las flores no queden gigantes */
-@media (min-aspect-ratio: 3 / 4) {
-  body::before, .portada { background-size: auto 100%; background-repeat: repeat-x; }
+@keyframes mecer {
+  from { rotate: calc(var(--giro, 0deg) - 7deg); }
+  to   { rotate: calc(var(--giro, 0deg) + 7deg); }
 }
 img { max-width: 100%; display: block; }
 [hidden] { display: none !important; }
@@ -99,6 +102,7 @@ main > .seccion + .seccion::before {
 .portada {
   position: fixed; inset: 0; z-index: 100;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.5rem;
+  background: var(--color-fondo);
   transition: opacity 1s var(--suave) 1.2s, visibility 0s linear 2.2s;
 }
 .portada.abierta { opacity: 0; visibility: hidden; }

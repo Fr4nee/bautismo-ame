@@ -30,6 +30,9 @@ Referencia de la diseñadora: `referencias/estilo-ilustraciones.jpeg` (fuera del
 - Se generan con `node tools/ilustraciones.js` (color y grosor se cambian ahí).
 
 ## Elementos que se repiten
+- **Fondo:** color base `#FEFCE9` con margaritas pintadas (pétalo blanco, centro amarillo) en las posiciones
+  de la imagen de la diseñadora (`referencias/fondo-original.jpeg`). Opacidad 50 % y se mecen muy despacio (±7°).
+  Se generan con `tools/ilustraciones.js`; posiciones en `FLORES_FONDO` (js/main.js).
 - **Separadores entre secciones:** minimalistas, línea fina con una margarita chiquita al centro.
 
 ## Botones y tarjetas

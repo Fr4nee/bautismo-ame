@@ -194,3 +194,32 @@ semilla = 9;
   s += `<path d="M14.5 66 Q19.5 71.5 24 77 Q28.5 71.5 33.5 66" fill="none" ${trazo(1.6)}/>`;
   guardar("flecha.svg", svg(48, 82, s));
 }
+
+// ---------- 6) Margaritas del fondo (pintadas: pétalo blanco, centro amarillo) ----------
+// Copian el estilo de la imagen de fondo que pasó la diseñadora; van sueltas para
+// poder rotarlas una por una.
+function margaritaPintada(petalos, anchoPetalo, semillaPropia) {
+  semilla = semillaPropia;
+  const C = 100, R = 96, rc = R * 0.27;
+  let s = "";
+  for (let i = 0; i < petalos; i++) {
+    const ang = (i * 360) / petalos + entre(-7, 7);
+    const L = R * entre(0.88, 1), W = R * anchoPetalo * entre(0.9, 1.1);
+    const d = `M0 0 C${f(-W * 0.3)} ${f(-L * 0.3)} ${f(-W * 0.62)} ${f(-L * 0.72)} ${f(-W * 0.36)} ${f(-L * 0.96)} Q0 ${f(-L * 1.04)} ${f(W * 0.36)} ${f(-L * 0.96)} C${f(W * 0.62)} ${f(-L * 0.72)} ${f(W * 0.3)} ${f(-L * 0.3)} 0 0Z`;
+    s += `<path d="${d}" transform="translate(${C} ${C}) rotate(${f(ang)})" fill="#ffffff" stroke="#efecd6" stroke-width="1.2"/>`;
+  }
+  // centro apenas irregular, como pintado
+  const pts = [];
+  for (let i = 0; i < 14; i++) {
+    const a = (i / 14) * Math.PI * 2, r = rc * entre(0.93, 1.05);
+    pts.push(`${f(C + Math.cos(a) * r)} ${f(C + Math.sin(a) * r)}`);
+  }
+  s += `<path d="M${pts.join(" L")}Z" fill="#f6ca7f" stroke="#efbd6c" stroke-width="1.2" stroke-linejoin="round"/>`;
+  for (let i = 0; i < 5; i++) {
+    const a = entre(0, Math.PI * 2), r = entre(0, rc * 0.6);
+    s += `<circle cx="${f(C + Math.cos(a) * r)}" cy="${f(C + Math.sin(a) * r)}" r="1.6" fill="#eab463"/>`;
+  }
+  return svg(200, 200, s);
+}
+guardar("margarita-fondo.svg", margaritaPintada(9, 0.5, 21));
+guardar("margarita-fondo-chica.svg", margaritaPintada(10, 0.36, 33));
