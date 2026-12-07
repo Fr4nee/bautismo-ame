@@ -171,22 +171,14 @@ main > .seccion + .seccion::before {
 .calendario p { margin: 0; }
 
 /* ---------- Velita ---------- */
-.vela { position: relative; border: 0; background: none; cursor: pointer; padding: 3rem 1rem 0; }
-.vela__numero {
-  display: block; font-size: 9rem; font-weight: 800; line-height: 1;
-  color: var(--color-secundario);
-  background: repeating-linear-gradient(135deg, #f7d7da 0 14px, var(--color-titulos) 14px 22px);
-  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
-}
-.vela__llama {
-  position: absolute; left: 50%; top: .6rem; width: 22px; height: 36px; margin-left: -11px;
-  background: radial-gradient(ellipse at 50% 70%, #fff6c8 0 20%, #ffc94d 45%, #ff8a3d 75%, transparent 76%);
-  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
-  animation: titilar .15s infinite alternate; transform-origin: bottom center;
-  transition: opacity .3s, transform .3s;
-}
-.vela.apagada .vela__llama { opacity: 0; transform: scale(.2) translateY(-20px); animation: none; }
-.vela__ayuda { color: var(--color-texto-suave); }
+.vela { border: 0; background: none; cursor: pointer; padding: 0; -webkit-tap-highlight-color: transparent; }
+.vela__svg { display: block; width: 130px; height: auto; margin: 0 auto; overflow: visible; }
+.vela__fuego { transform-origin: 68px 42px; animation: llama 2.6s ease-in-out infinite; transition: opacity .8s var(--suave), transform .8s var(--suave); }
+.vela__brillo { animation: brillo 2.6s ease-in-out infinite; }
+.vela__humo { opacity: 0; stroke-dasharray: 60; stroke-dashoffset: 60; }
+.vela.apagada .vela__fuego { opacity: 0; transform: scale(.3) translateY(14px); animation: none; }
+.vela.apagada .vela__humo { animation: humo 2.4s var(--suave) forwards; }
+.vela__ayuda { color: var(--color-texto-suave); margin-top: 1.25rem; }
 
 /* ---------- Galería ---------- */
 .carrusel { position: relative; }
@@ -277,7 +269,9 @@ main > .seccion + .seccion::before {
 @keyframes latido { 50% { opacity: .45; } }
 @keyframes rebote { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
 @keyframes girar { to { transform: rotate(360deg); } }
-@keyframes titilar { from { transform: scale(1) rotate(-2deg); } to { transform: scale(1.06, .95) rotate(2deg); } }
+@keyframes llama { 0%, 100% { transform: rotate(-2.5deg) scaleY(1); } 50% { transform: rotate(2.5deg) scaleY(1.05); } }
+@keyframes brillo { 0%, 100% { opacity: .75; } 50% { opacity: 1; } }
+@keyframes humo { 0% { opacity: 0; stroke-dashoffset: 60; transform: translateY(0); } 30% { opacity: .7; } 100% { opacity: 0; stroke-dashoffset: 0; transform: translateY(-14px); } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
