@@ -104,6 +104,11 @@ main > .seccion--color + .seccion::before { display: none; }
 .seccion--color .carrusel__puntos button[aria-current="true"] { background: var(--color-fondo); }
 .seccion--color .foto figcaption { color: var(--color-linea); }
 
+/* Marco ondulado dibujado a mano, sin relleno (el trazo lo arma js/main.js a la medida) */
+.marco { position: relative; padding: 2.5rem 1.25rem 2rem; }
+.marco__trazo { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.marco__trazo path { fill: none; stroke: var(--color-primario); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
 /* Dibujos de línea en crema (se pintan con máscara) */
 .dibujo {
   display: block; background: var(--color-fondo); pointer-events: none;

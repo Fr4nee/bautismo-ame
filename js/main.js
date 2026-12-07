@@ -95,6 +95,51 @@
     contenedor.prepend(capa);
   }
 
+  // ---------- Marco ondulado (a mano, sin relleno) ----------
+  // Dibuja un borde con ondas suaves alrededor del elemento, a su medida.
+  function marcoOndulado(caja) {
+    const NS = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("class", "marco__trazo");
+    svg.setAttribute("aria-hidden", "true");
+    const trazo = document.createElementNS(NS, "path");
+    svg.append(trazo);
+    caja.prepend(svg);
+    const dibujar = () => {
+      const w = caja.clientWidth, h = caja.clientHeight;
+      if (!w || !h) return;
+      svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+      const m = 4, r = 18, A = 2.6; // margen, radio de esquina, alto de la onda
+      // recorre el borde como un rectángulo redondeado y lo ondula
+      const puntos = [];
+      const lados = [
+        [[m + r, m], [w - m - r, m]],
+        [[w - m, m + r], [w - m, h - m - r]],
+        [[w - m - r, h - m], [m + r, h - m]],
+        [[m, h - m - r], [m, m + r]],
+      ];
+      const esquinas = [[w - m - r, m + r, -90], [w - m - r, h - m - r, 0], [m + r, h - m - r, 90], [m + r, m + r, 180]];
+      lados.forEach(([p0, p1], k) => {
+        const largo = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]);
+        const n = Math.max(2, Math.round(largo / 6));
+        const ondas = Math.max(1, Math.round(largo / 46));
+        const nx = -(p1[1] - p0[1]) / largo, ny = (p1[0] - p0[0]) / largo;
+        for (let i = 0; i <= n; i++) {
+          const t = i / n, o = A * Math.sin(t * ondas * Math.PI * 2) * Math.sin(t * Math.PI);
+          puntos.push([p0[0] + (p1[0] - p0[0]) * t + nx * o, p0[1] + (p1[1] - p0[1]) * t + ny * o]);
+        }
+        const [cx, cy, a0] = esquinas[k];
+        for (let i = 1; i < 6; i++) {
+          const a = ((a0 + (i / 6) * 90) * Math.PI) / 180;
+          puntos.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]);
+        }
+      });
+      trazo.setAttribute("d", "M" + puntos.map((p) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(" L") + "Z");
+    };
+    dibujar();
+    new ResizeObserver(dibujar).observe(caja);
+  }
+
   // ---------- Textos generales ----------
   function pintarTextos() {
     document.querySelectorAll(".js-nombre").forEach((n) => (n.textContent = C.nombreBebe));
@@ -510,6 +555,7 @@
   // ---------- Arranque ----------
   pintarFondo(document.body);
   pintarFondo($("#portada"));
+  document.querySelectorAll("[data-marco]").forEach(marcoOndulado);
   pintarTextos();
   iniciarSobre();
   iniciarCuenta();
