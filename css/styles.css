@@ -103,6 +103,7 @@ main > .seccion--color + .seccion::before { display: none; }
 .seccion--color .carrusel__puntos button { background: rgba(254, 252, 233, .5); }
 .seccion--color .carrusel__puntos button[aria-current="true"] { background: var(--color-fondo); }
 .seccion--color .foto figcaption { color: var(--color-linea); }
+.seccion--color .padrino__nombre { color: var(--color-fondo); }
 
 /* Marco ondulado dibujado a mano, sin relleno (el trazo lo arma js/main.js a la medida) */
 .marco { position: relative; padding: 2.5rem 1.25rem 2rem; }
