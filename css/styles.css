@@ -172,11 +172,11 @@ main > .seccion + .seccion::before {
 
 /* ---------- Velita ---------- */
 .vela { border: 0; background: none; cursor: pointer; padding: 0; -webkit-tap-highlight-color: transparent; }
-.vela__svg { display: block; width: 130px; height: auto; margin: 0 auto; overflow: visible; }
-.vela__fuego { transform-origin: 68px 42px; animation: llama 2.6s ease-in-out infinite; transition: opacity .8s var(--suave), transform .8s var(--suave); }
+.vela__svg { display: block; width: 150px; height: auto; margin: 0 auto; overflow: visible; }
+.vela__fuego { transform-origin: 100px 102px; animation: llama 2.6s ease-in-out infinite; transition: opacity .8s var(--suave), transform .8s var(--suave); }
 .vela__brillo { animation: brillo 2.6s ease-in-out infinite; }
-.vela__humo { opacity: 0; stroke-dasharray: 60; stroke-dashoffset: 60; }
-.vela.apagada .vela__fuego { opacity: 0; transform: scale(.3) translateY(14px); animation: none; }
+.vela__humo { opacity: 0; stroke-dasharray: 80; stroke-dashoffset: 80; }
+.vela.apagada .vela__fuego { opacity: 0; transform: scale(.2); animation: none; }
 .vela.apagada .vela__humo { animation: humo 2.4s var(--suave) forwards; }
 .vela__ayuda { color: var(--color-texto-suave); margin-top: 1.25rem; }
 
@@ -269,9 +269,9 @@ main > .seccion + .seccion::before {
 @keyframes latido { 50% { opacity: .45; } }
 @keyframes rebote { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
 @keyframes girar { to { transform: rotate(360deg); } }
-@keyframes llama { 0%, 100% { transform: rotate(-2.5deg) scaleY(1); } 50% { transform: rotate(2.5deg) scaleY(1.05); } }
+@keyframes llama { 0%, 100% { transform: rotate(-2deg) scale(1, 1); } 50% { transform: rotate(2deg) scale(.97, 1.04); } }
 @keyframes brillo { 0%, 100% { opacity: .75; } 50% { opacity: 1; } }
-@keyframes humo { 0% { opacity: 0; stroke-dashoffset: 60; transform: translateY(0); } 30% { opacity: .7; } 100% { opacity: 0; stroke-dashoffset: 0; transform: translateY(-14px); } }
+@keyframes humo { 0% { opacity: 0; stroke-dashoffset: 80; transform: translateY(0); } 30% { opacity: .7; } 100% { opacity: 0; stroke-dashoffset: 0; transform: translateY(-14px); } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
