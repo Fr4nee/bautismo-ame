@@ -235,12 +235,50 @@
     });
 
     const items = () => [...pista.children];
+    // Desplazamiento lento y suave (el "smooth" del navegador es muy rápido)
+    let animacion = 0;
+    const frenar = () => {
+      cancelAnimationFrame(animacion);
+      pista.style.scrollSnapType = "";
+    };
+    const deslizar = (x) => {
+      frenar();
+      if (reducirMovimiento) return (pista.scrollLeft = x);
+      const desde = pista.scrollLeft, dist = x - desde, t0 = performance.now(), dur = 1400;
+      pista.style.scrollSnapType = "none"; // el "snap" pelea con la animación
+      const paso = (t) => {
+        const k = Math.min(1, (t - t0) / dur);
+        const e = k < 0.5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2;
+        pista.scrollLeft = desde + dist * e;
+        if (k < 1) animacion = requestAnimationFrame(paso);
+        else pista.style.scrollSnapType = "";
+      };
+      animacion = requestAnimationFrame(paso);
+    };
     const irA = (i) => {
       const destino = items()[Math.max(0, Math.min(i, fotos.length - 1))];
-      pista.scrollTo({ left: destino.offsetLeft - pista.offsetLeft, behavior: reducirMovimiento ? "auto" : "smooth" });
+      deslizar(destino.offsetLeft - pista.offsetLeft);
     };
     const actual = () => Math.round(pista.scrollLeft / (items()[0].offsetWidth + 16));
     const marcar = () => [...puntos.children].forEach((p, i) => p.setAttribute("aria-current", String(i === actual())));
+
+    // Pasa solo cada unos segundos, mientras se ve la galería. Si la persona la toca,
+    // espera un rato antes de seguir.
+    let pausaHasta = 0, enPantalla = false;
+    const pausar = () => (pausaHasta = Date.now() + 8000);
+    ["pointerdown", "touchstart", "wheel", "keydown"].forEach((ev) =>
+      pista.addEventListener(ev, () => { frenar(); pausar(); }, { passive: true })
+    );
+    $("#car-prev").addEventListener("click", pausar);
+    $("#car-next").addEventListener("click", pausar);
+    puntos.addEventListener("click", pausar);
+    new IntersectionObserver(([e]) => (enPantalla = e.isIntersecting), { threshold: 0.5 }).observe(pista);
+    if (!reducirMovimiento && fotos.length > 1) {
+      setInterval(() => {
+        if (!enPantalla || document.hidden || !$("#visor").hidden || Date.now() < pausaHasta) return;
+        irA((actual() + 1) % fotos.length);
+      }, 4500);
+    }
 
     $("#car-prev").addEventListener("click", () => irA(actual() - 1));
     $("#car-next").addEventListener("click", () => irA(actual() + 1));
