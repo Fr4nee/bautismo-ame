@@ -229,7 +229,7 @@ guardar("margarita-fondo-chica.svg", margaritaPintada(10, 0.36, 33));
 // (crema sobre el rosa). Por eso van en negro y sin rellenos.
 const M = (g = 2) => `stroke="#000" stroke-width="${g}" stroke-linecap="round" stroke-linejoin="round" fill="none"`;
 
-// Borde ondulado dibujado a mano, con rulitos (arriba de cada banda de color). Se repite a lo ancho.
+// Borde ondulado dibujado a mano (arriba y abajo de cada banda de color). Se repite a lo ancho.
 semilla = 41;
 {
   const W = 400, base = 30;
@@ -237,11 +237,6 @@ semilla = 41;
   let d = `M0 ${f(y(0))}`;
   for (let x = 4; x <= W; x += 4) d += ` L${x} ${f(y(x))}`;
   let s = `<path d="${d} L${W} 48 L0 48Z" fill="#000"/>`;
-  // rulitos que salen del borde
-  for (const x of [70, 255]) {
-    const y0 = y(x);
-    s += `<path d="M${x - 10} ${f(y0)} C${x - 4} ${f(y0 - 14)} ${x + 12} ${f(y0 - 16)} ${x + 9} ${f(y0 - 6)} C${x + 6} ${f(y0 + 2)} ${x - 6} ${f(y0 - 2)} ${x - 2} ${f(y0 - 10)} C${x + 2} ${f(y0 - 16)} ${x + 16} ${f(y0 - 10)} ${x + 20} ${f(y0 + 1)}" ${M(2.2)}/>`;
-  }
   guardar("borde.svg", svg(W, 48, s));
 }
 

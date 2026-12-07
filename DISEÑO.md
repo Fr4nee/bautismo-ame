@@ -31,7 +31,7 @@ Referencia de la diseñadora: `referencias/estilo-ilustraciones.jpeg` (fuera del
 
 ## Elementos que se repiten
 - **Secciones de color (bandas):** Faltan, Mi primer año, Mis padrinos y ¿Venís? van en rosa `#C98F8F` a todo el ancho,
-  con borde ondulado a mano con rulitos (arriba y abajo). Adentro: títulos y dibujos en crema, texto marrón oscuro,
+  con borde ondulado a mano (arriba y abajo, sin rulitos). Adentro: títulos y dibujos en crema, texto marrón oscuro,
   botón crema. Dibujos: margaritas de línea, ramitas y moño (referencia: `referencias/secciones-color.jpeg`).
   Entre secciones crema sigue el separador con margarita.
 - **Fondo:** color base `#FEFCE9` con margaritas pintadas (pétalo blanco, centro amarillo) en las posiciones

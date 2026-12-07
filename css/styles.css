@@ -91,8 +91,8 @@ main > .seccion.seccion--color::before,
 main > .seccion.seccion--color::after {
   content: ""; position: absolute; left: 0; right: 0; height: 48px; width: auto; margin: 0; aspect-ratio: auto;
   background: var(--color-banda);
-  -webkit-mask: url("../assets/img/borde.svg") left bottom / 400px 48px repeat-x;
-          mask: url("../assets/img/borde.svg") left bottom / 400px 48px repeat-x;
+  -webkit-mask: url("../assets/img/borde.svg?v=2") left bottom / 400px 48px repeat-x;
+          mask: url("../assets/img/borde.svg?v=2") left bottom / 400px 48px repeat-x;
 }
 main > .seccion.seccion--color::before { top: -47px; }
 main > .seccion.seccion--color::after { bottom: -47px; transform: scale(-1, -1); }
