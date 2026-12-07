@@ -41,10 +41,10 @@ const CONFIG = {
   // Fotos: poner los archivos en assets/img/ y listarlos acá.
   // Si "src" está vacío se muestra un recuadro de ejemplo.
   galeria: [
-    { src: "assets/img/galeria-1.svg", texto: "Recién nacida" }, // EJEMPLO
-    { src: "assets/img/galeria-2.svg", texto: "Primer baño" }, // EJEMPLO
-    { src: "assets/img/galeria-3.svg", texto: "Primera sonrisa" }, // EJEMPLO
-    { src: "assets/img/galeria-4.svg", texto: "Primeros pasitos" }, // EJEMPLO
+    { src: "assets/img/nacimiento.jpeg", texto: "Recién nacida" },
+    { src: "assets/img/primerasonrisa.jpeg", texto: "Mi primera sonrisa" },
+    { src: "assets/img/primeracomida.jpeg", texto: "Mi primera comida" },
+    { src: "assets/img/mispapis.jpeg", texto: "Con mis papis" },
   ],
 
   lineaDeTiempo: [
