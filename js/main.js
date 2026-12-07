@@ -140,7 +140,7 @@
   function linkGoogleCal(ev) {
     const p = new URLSearchParams({
       action: "TEMPLATE",
-      text: `${ev.titulo} de ${C.nombreBebe}`,
+      text: ev.titulo,
       dates: `${fmtCal(ev.inicio)}/${fmtCal(ev.fin || ev.inicio)}`,
       location: `${ev.lugar}, ${ev.direccion}`,
       details: C.titulo,
@@ -159,7 +159,7 @@
         `DTSTAMP:${ahora}`,
         `DTSTART:${fmtCal(ev.inicio)}`,
         `DTEND:${fmtCal(ev.fin || ev.inicio)}`,
-        `SUMMARY:${esc(`${ev.titulo} de ${C.nombreBebe}`)}`,
+        `SUMMARY:${esc(ev.titulo)}`,
         `LOCATION:${esc(`${ev.lugar}, ${ev.direccion}`)}`,
         "BEGIN:VALARM", "TRIGGER:-P1D", "ACTION:DISPLAY", "DESCRIPTION:Recordatorio", "END:VALARM",
         "END:VEVENT"
@@ -184,8 +184,7 @@
       cont.append(
         el("article", { class: "evento" },
           el("img", { class: "evento__icono", src: "assets/img/margarita.svg", alt: "" }),
-          el("h3", { class: "evento__titulo", text: ev.titulo }),
-          el("p", { class: "evento__hora", text: `${fmtHora(ev.inicio)} hs` }),
+          el("p", { class: "evento__hora", text: ev.fin ? `${fmtHora(ev.inicio)} a ${fmtHora(ev.fin)} hs` : `${fmtHora(ev.inicio)} hs` }),
           el("p", { class: "evento__lugar", text: ev.lugar }),
           el("p", { class: "evento__direccion", text: ev.direccion }),
           ev.nota ? el("p", { class: "evento__nota", text: ev.nota }) : null,

@@ -9,16 +9,16 @@ const CONFIG = {
   frase: "Con mucha alegría queremos compartir con vos este día tan especial.", // EJEMPLO
 
   // Fecha/hora de referencia para la cuenta regresiva (formato ISO con zona horaria de Argentina -03:00)
-  fechaCuentaRegresiva: "2027-01-09T12:30:00-03:00", // fecha real; hora EJEMPLO
+  fechaCuentaRegresiva: "2027-01-09T18:00:00-03:00",
 
   eventos: [
     {
       id: "festejo",
-      titulo: "Festejo de cumple",
-      lugar: "Salón Los Globitos", // EJEMPLO
-      direccion: "Calle Falsa 456, Buenos Aires", // EJEMPLO
-      inicio: "2027-01-09T12:30:00-03:00", // fecha real; hora EJEMPLO
-      fin: "2027-01-09T17:00:00-03:00", // fecha real; hora EJEMPLO
+      titulo: "1er cumple de Ame", // nombre del evento en el calendario
+      lugar: "Salón Puro Cuento",
+      direccion: "Nueva York 4975, Villa Devoto, Capital Federal",
+      inicio: "2027-01-09T18:00:00-03:00",
+      fin: "2027-01-09T22:00:00-03:00",
       nota: "",
       mostrarMapa: true,
     },

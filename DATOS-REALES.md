@@ -10,10 +10,10 @@ Lo marcado como *opcional* se puede dejar vacío: esa parte se oculta sola.
 - [ ] Frase de cierre (hoy: "¡Te esperamos!")
 
 ## 2. Festejo
-- [ ] Fecha
-- [ ] Hora de inicio y de fin
-- [ ] Nombre del salón / lugar
-- [ ] Dirección completa
+- [x] Fecha: sábado 9 de enero 2027
+- [x] Hora: 18:00 a 22:00
+- [x] Salón Puro Cuento
+- [x] Nueva York 4975, Villa Devoto, Capital Federal
 - [ ] *Opcional:* link de Google Maps exacto
 - [ ] *Opcional:* nota
 
